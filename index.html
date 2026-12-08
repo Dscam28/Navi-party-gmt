@@ -450,6 +450,44 @@ body.online.hassecret #myBar{top:auto;bottom:156px}
 #cardFront .tkhelp.ok{font-size:20px;color:#15803d;font-weight:900}
 #cardFront .catres .tkt{padding:8px;font:800 17px var(--txt);color:#1e293b;overflow-wrap:anywhere}
 #cardFront .catres .tkm{padding:0 8px 6px;font-size:14px;color:#64748b;font-weight:800}
+
+/* ===== v10 · Emoji-cine y Cálculo navideño escritos ===== */
+.wzgrid{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}
+.wzitem{display:flex;align-items:center;gap:12px;background:#eff6ff;border:3px dashed #93c5fd;border-radius:18px;padding:6px 12px;min-width:0}
+.wzgrid.calc .wzitem{background:#fff7ed;border-color:#fdba74}
+.wzq{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.wzn{flex:none;width:36px;height:36px;border-radius:50%;background:#7c3aed;color:#fff;font:900 20px var(--txt);display:flex;align-items:center;justify-content:center}
+.wzgrid .wzq b{font-family:var(--emoji);font-weight:900;font-size:46px;line-height:1.15;color:#1e3a8a;overflow-wrap:anywhere}
+.wzgrid.calc .wzq b{font-family:var(--txt);font-size:40px;color:#9a3412}
+.wzq i{font-style:normal;font:900 34px var(--txt);color:#c2410c;white-space:nowrap}
+.wzIn{flex:none;width:300px;min-width:0;font:800 24px var(--txt);padding:9px 14px;border-radius:14px;border:3px solid #60a5fa;outline:none;color:#1e293b;background:#fff;user-select:text}
+.wzgrid.calc .wzIn{width:190px;text-align:center;border-color:#fb923c;font-size:30px}
+.wzIn:focus{box-shadow:0 0 0 4px rgba(96,165,250,.35)}
+.wzfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 2px}
+.wzhelp{font-size:16px;font-weight:800;color:#64748b}
+.wzbtn{border:0;border-radius:999px;padding:10px 30px;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font:900 24px var(--txt);cursor:pointer;box-shadow:0 4px 0 #14532d;white-space:nowrap}
+.wzbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #14532d}
+.wzcnt .cc small{font-size:17px;color:#475569}
+/* resultados */
+.wzres{margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.wzh,.wzr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.wzhn{display:flex;align-items:center;gap:8px;background:#f1f5f9;border:3px solid #cbd5e1;border-radius:16px;padding:3px 12px 3px 3px;font:900 21px var(--txt);color:#22183f;min-width:0}
+.wzhn > span:not(.av){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wzhn b{font-size:28px;color:#c2410c}
+.wzhn.win{background:#fef9c3;border-color:#eab308}
+.wzr .wzq{background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:4px 10px;flex-wrap:wrap}
+.wzres.calc .wzr .wzq{background:#fff7ed;border-color:#fed7aa}
+.wzr .wzq b{font:900 24px var(--txt);color:#1e3a8a;overflow-wrap:anywhere}
+.wzres.calc .wzr .wzq b{font-size:28px;color:#9a3412}
+.wzr .wzq b em{font-style:normal;color:#15803d}
+.wzr .wze{font-family:var(--emoji);font-size:30px;line-height:1.1}
+.wza{display:flex;align-items:center;gap:6px;border-radius:14px;padding:4px 10px;font:800 21px var(--txt);min-width:0;border:3px solid}
+.wza > span{flex:1;min-width:0;overflow-wrap:anywhere}
+.wza i{font-weight:700;opacity:.6}
+.wza b{flex:none;font-size:24px}
+.wza.ok{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.wza.bad{background:#fee2e2;border-color:#f87171;color:#7f1d1d}
+.wzt{display:flex;justify-content:center;gap:24px;font:800 16px var(--txt);color:#64748b;flex-wrap:wrap}
 /* ===== Tutorial «Cómo jugar» ===== */
 .tutroot{font-family:var(--txt);color:#1e1b4b;display:flex;align-items:center;justify-content:center}
 .tutroot *{box-sizing:border-box}
@@ -1981,6 +2019,7 @@ function netOnData(d){
   if (d.type === 'state') { V.seq = 0; applyState(d.S, d.V, d.now); syncMe(); if (!NETP.joined) { if (NETP.auto) { NETP.auto = false; { const k = NETP.autoUid != null ? S.players.findIndex(p => p.uid === NETP.autoUid) : NETP.autoMe; return pickMe(k == null ? -1 : k); } } showWho(); } netChip(); }
   else if (d.type === 'fx') doFx(d.fx);
   else if (d.type === 'secret') { NETP.secret = d.s; renderMine(); }
+  else if (d.type === 'wzmine') { const was = JSON.stringify(NETP.wz || null); NETP.wz = d.s; if (JSON.stringify(d.s || null) !== was) renderPublicCard(); }
   else if (d.type === 'catlist') { const was = JSON.stringify(NETP.cat || null); NETP.cat = d.s; if (JSON.stringify(d.s || null) !== was) renderPublicCard(); }
   else if (d.type === 'deny') { toast('⚠️ ' + d.msg); NETP.pending = false; renderMine(); renderPublicCard(); }
   else if (d.type === 'ok') { toast(d.msg); }
@@ -2079,7 +2118,8 @@ function initNetPlayer(){
   $('shopLayer').addEventListener('click', (e) => { const pr = e.target.closest('.prod'); if (!pr || !document.body.classList.contains('myshop')) return; if (pr.classList.contains('no')) return toast('Ese objeto no está disponible'); act('buy', { id: pr.dataset.id }); });
   $('cardLayer').addEventListener('click', (e) => {
     const c0 = V.card, sg = e.target.closest('[data-sug]'); if (sg && c0 && c0.help && c0.help.friendJ === NETP.me) { act('suggest', { l: sg.dataset.sug }); return; }
-    const c = V.card; if (!c || NETP.me == null || (c.player !== NETP.me && !((c.cat || c.type) && c.vs && c.vs.includes(NETP.me)))) return; // solo el jugador del turno (o los rivales del contrarreloj) actúa sobre la tarjeta
+    const c = V.card; if (!c || NETP.me == null || (c.player !== NETP.me && !((c.cat || c.type || c.wz) && c.vs && c.vs.includes(NETP.me)))) return; // solo el jugador del turno (o los rivales del contrarreloj) actúa sobre la tarjeta
+    const wl = e.target.closest('[data-wzdone]'); if (wl) { wl.disabled = true; const vals = [...document.querySelectorAll('#cardFront .wzIn')].sort((x, y) => x.dataset.n - y.dataset.n).map(x => x.value); act('wzdone', { ans: vals }); return; }
     const ts = e.target.closest('[data-tksend]'); if (ts) { const inp = $('tkIn'); ts.disabled = true; act('tksend', { t: inp ? inp.value : '' }); return; }
     const cd = e.target.closest('[data-catdel]'); if (cd) { act('catdel', { n: +cd.dataset.catdel }); return; }
     const ca = e.target.closest('[data-catadd]'); if (ca) { const inp = $('catIn'); if (inp && inp.value.trim()) { act('catadd', { w: inp.value }); inp.value = ''; inp.focus(); } return; }
@@ -2090,6 +2130,9 @@ function initNetPlayer(){
     const fr = e.target.closest('[data-friend]'); if (fr) { NETP.friendPick = null; act('friend', { j: +fr.dataset.friend }); return; }
   });
   let tkT = null;
+  let wzT = null;
+  const wzDraft = () => { const c = V.card; if (!c || !c.wz) return null; const els = [...document.querySelectorAll('#cardFront .wzIn')]; if (!els.length) return null; const vals = []; els.forEach(x => vals[+x.dataset.n] = x.value); return { id: c.id, vals, f: document.activeElement && document.activeElement.classList.contains('wzIn') ? +document.activeElement.dataset.n : -1, s: document.activeElement && document.activeElement.selectionStart }; };
+  $('cardLayer').addEventListener('input', (e) => { if (!e.target.classList || !e.target.classList.contains('wzIn')) return; const el = e.target, n = +el.dataset.n; clearTimeout(wzT); wzT = setTimeout(() => act('wztype', { n, t: el.value }), 200); });
   $('cardLayer').addEventListener('input', (e) => { if (e.target.id !== 'tkIn') return; clearTimeout(tkT); const el = e.target; tkT = setTimeout(() => act('tktype', { t: el.value }), 180); });
   $('cardLayer').addEventListener('keydown', (e) => { if (e.target.id === 'tkIn' && e.key === 'Enter') { e.preventDefault(); clearTimeout(tkT); act('tksend', { t: e.target.value }); } });
   $('cardLayer').addEventListener('keydown', (e) => { if (e.target.id !== 'catIn' || e.key !== 'Enter') return; e.preventDefault(); const v = e.target.value; if (v.trim()) { act('catadd', { w: v }); e.target.value = ''; } });
@@ -2120,7 +2163,7 @@ function renderPublicCard(){
     if (c.sub) h += `<div class="csub">${esc(c.sub)}</div>`;
     h += `<div class="tt ${c.title.length > 70 ? 'long' : ''}">${esc(c.title)}</div>`;
     if (c.body) h += `<div class="tx">${esc(c.body)}</div>`;
-    const compact = !!(c.result || (V.vote && V.vote.card === c.id) || c.step === 'reveal' || (c.cat && c.step !== 'catR') || (c.type && c.step !== 'tkR') || (c.mc && c.step === 'run')); // con resultados/votación la tarjeta se compacta para que todo quepa
+    const compact = !!(c.result || (V.vote && V.vote.card === c.id) || c.step === 'reveal' || (c.wz && c.step !== 'wzR') || (c.cat && c.step !== 'catR') || (c.type && c.step !== 'tkR') || (c.mc && c.step === 'run')); // con resultados/votación la tarjeta se compacta para que todo quepa
     if (c.what && !compact) h += `<div class="what"><b>¿De qué se trata?</b> ${esc(c.what)}</div>`;
     if (c.steps && !compact) h += `<ol class="steps">${c.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`;
     if (c.foot) h += `<div class="tx" style="margin-top:10px;color:${K[1]};font-weight:800">${esc(c.foot)}</div>`;
@@ -2130,6 +2173,25 @@ function renderPublicCard(){
       if (c.lists) h += `<div class="catres">${c.vs.map((j, k) => `<div class="ccol"><div class="ch">${avHTML(P(j), 40, 22)}<span>${esc(P(j).name)}</span><b>${c.cnt[k]}</b></div><div class="cws">${c.lists[k].map((w, n) => `<span class="cw ${c.struck[k][n] ? 'x' : ''}">${esc(w)}</span>`).join('') || '<i>sin palabras</i>'}</div></div>`).join('')}</div>`;
       else if (c.step === 'catW' && myK >= 0) h += `<div class="catwrite"><div class="cin"><input id="catIn" maxlength="40" autocomplete="off" placeholder="Escribe una palabra y pulsa Enter"><button type="button" data-catadd="1">➕ Añadir</button></div><div class="cws mine">${(mine || []).map((w, n) => `<span class="cw">${esc(w)}<button type="button" data-catdel="${n}" title="Borrar">✖</button></span>`).join('') || '<i>Tu lista está vacía: ¡escribe!</i>'}</div><div class="chh">🙈 Tu rival no ve tu lista · llevas ${(mine || []).length}</div></div>`;
       if (!c.lists) h += `<div class="catcnt">${c.vs.map((j, k) => `<div class="cc">${avHTML(P(j), 40, 22)}<span>${esc(P(j).name)}</span><b>${c.cnt[k]}</b><small>palabras</small></div>`).join('')}</div>`;
+    }
+    if (c.wz) {
+      const myK = online && NP.me != null && c.vs ? c.vs.indexOf(NP.me) : -1, calc = c.wz === 'calc', mine = myK >= 0 && NP.wz && NP.wz.id === c.id ? NP.wz : null;
+      const loc = window._wzLocal && window._wzLocal.id === c.id ? window._wzLocal.vals : [];
+      const val = (n) => loc[n] != null ? loc[n] : (mine && mine.ans[n]) || '';
+      if (c.step !== 'wzR') {
+        if (!c.wzRes) {
+          h += `<div class="wzgrid ${calc ? 'calc' : 'film'}">${c.wzQ.map((q, n) => `<div class="wzitem"><div class="wzq"><span class="wzn">${n + 1}</span><b>${esc(q)}</b>${calc ? '<i>= ?</i>' : ''}</div>${c.step === 'wzW' && myK >= 0 && !c.wzDone[myK] ? `<input class="wzIn" data-n="${n}" maxlength="60" autocomplete="off" spellcheck="false" ${calc ? 'inputmode="numeric"' : ''} placeholder="${calc ? 'Resultado' : '¿Qué película es?'}" value="${esc(val(n))}">` : ''}</div>`).join('')}</div>`;
+          if (c.step === 'wzW' && myK >= 0 && !c.wzDone[myK]) h += `<div class="wzfoot"><span class="wzhelp">🙈 Nadie ve tus respuestas · puedes corregir hasta pulsar «Listo»</span><button type="button" class="wzbtn" data-wzdone="1">✅ Listo</button></div>`;
+          else if (c.step === 'wzW' && myK >= 0) h += `<div class="tkhelp ok">✅ ¡Listo en ${c.wzDone[myK]} s! Esperando a tu rival…</div>`;
+          else if (c.step === 'wzW') h += `<div class="tkhelp">👀 ${esc(P(c.vs[0]).name)} y ${esc(P(c.vs[1]).name)} están escribiendo sus respuestas…</div>`;
+          if (c.step === 'wzW') h += `<div class="catcnt wzcnt">${c.vs.map((j, k) => `<div class="cc ${c.wzDone[k] ? 'on' : ''}">${avHTML(P(j), 40, 22)}<span>${esc(P(j).name)}</span><small>${c.wzDone[k] ? `✅ Listo · ${c.wzDone[k]} s` : '✍️ escribiendo…'}</small></div>`).join('')}</div>`;
+        } else {
+          const r = c.wzRes;
+          h += `<div class="wzres ${calc ? 'calc' : 'film'}"><div class="wzh"><span></span>${c.vs.map((j, k) => `<div class="wzhn ${r.winner === j ? 'win' : ''}">${avHTML(P(j), 36, 20)}<span>${esc(P(j).name)}</span><b>${r.score[k]}/${c.wzQ.length}</b></div>`).join('')}</div>`;
+          h += c.wzQ.map((q, n) => `<div class="wzr"><div class="wzq"><span class="wzn">${n + 1}</span>${calc ? `<b>${esc(q)} = <em>${esc(r.a[n])}</em></b>` : `<span class="wze">${esc(q)}</span><b>${esc(r.a[n])}</b>`}</div>${[0, 1].map(k => `<div class="wza ${r.ok[k][n] ? 'ok' : 'bad'}"><span>${esc(r.ans[k][n] || '') || '<i>sin respuesta</i>'}</span><b>${r.ok[k][n] ? '✅' : '❌'}</b></div>`).join('')}</div>`).join('');
+          h += `<div class="wzt">${c.vs.map((j, k) => `<span>${esc(P(j).name)}: ${r.sent[k] ? `✅ Listo en ${r.t[k]} s` : '⏰ no pulsó Listo'}</span>`).join('')}</div></div>`;
+        }
+      }
     }
     if (c.type) {
       const myK = online && NP.me != null && c.vs ? c.vs.indexOf(NP.me) : -1;
@@ -2178,10 +2240,14 @@ function renderPublicCard(){
   }
   h += '</div><div style="height:18px"></div>';
   { const tk0 = document.getElementById('tkIn'); window._tkKeep = tk0 ? { v: tk0.value, f: document.activeElement === tk0 } : (V.card && V.card.type && V.card.step === 'tkW' && window._tkKeep && window._tkKeep.id === V.card.id ? window._tkKeep : null); if (window._tkKeep && V.card) window._tkKeep.id = V.card.id; }
+  { const els = [...document.querySelectorAll('#cardFront .wzIn')], c0 = V.card;
+    if (els.length && c0) { const vals = []; els.forEach(x => vals[+x.dataset.n] = x.value); const fe = document.activeElement; window._wzLocal = { id: c0.id, vals, f: fe && fe.classList && fe.classList.contains('wzIn') ? +fe.dataset.n : -1, s: fe && fe.selectionStart }; }
+    else if (!(c0 && c0.wz && c0.step === 'wzW') || (window._wzLocal && c0 && window._wzLocal.id !== c0.id)) window._wzLocal = null; }
   const ci = document.getElementById('catIn'), keep = ci ? { v: ci.value, f: document.activeElement === ci, s: ci.selectionStart } : null;
   $('cardFront').innerHTML = h;
   { const tk = document.getElementById('tkIn'); if (tk && window._tkKeep) { tk.value = window._tkKeep.v; if (window._tkKeep.f) { tk.focus(); try { tk.setSelectionRange(tk.value.length, tk.value.length); } catch (e) {} } } else if (tk) setTimeout(() => tk.focus(), 80); }
   const ci2 = document.getElementById('catIn'); if (ci2 && keep) { ci2.value = keep.v; if (keep.f) { ci2.focus(); try { ci2.setSelectionRange(keep.s, keep.s); } catch (e) {} } } else if (ci2 && !ci) setTimeout(() => ci2.focus(), 80);
+  if (window._wzLocal) { const els = [...document.querySelectorAll('#cardFront .wzIn')]; els.forEach(x => { const v = window._wzLocal.vals[+x.dataset.n]; if (v != null && x.value !== v) x.value = v; }); const f = els.find(x => +x.dataset.n === window._wzLocal.f); if (f) { f.focus(); try { f.setSelectionRange(window._wzLocal.s, window._wzLocal.s); } catch (e) {} } else if (els.length && !window._wzHad) setTimeout(() => els[0].focus(), 120); window._wzHad = els.length > 0; } else window._wzHad = false;
   $('card').classList.toggle('wide', !!c.phase);
   if (c.id !== shownCardId) {
     shownCardId = c.id;
@@ -2199,6 +2265,9 @@ function stepHTML(c, P){
   if (c.step === 'choose') return `<div class="stepline">⏳ Si no elige en ${cd} s, el azar elige por ${N}</div>`;
   if (c.step === 'pay') return `<div class="stepline">💸 ${N} puede pagar 3 🍪 en su pantalla para librarse · ${cd} s</div>`;
   if (c.step === 'catR') return `<div class="ready"><div class="rq">¡Prepárense, ${esc(P(c.vs[0]).name)} y ${esc(P(c.vs[1]).name)}! A escribir en</div><div class="rbig cdn" data-end="${c.stepEnd}">${hostLeft(c.stepEnd)}</div></div>`;
+  if (c.step === 'wzR') return `<div class="ready"><div class="rq">¡Prepárense, ${esc(P(c.vs[0]).name)} y ${esc(P(c.vs[1]).name)}! ${c.wz === 'calc' ? 'Las operaciones aparecen' : 'Los emojis aparecen'} en</div><div class="rbig cdn" data-end="${c.stepEnd}">${hostLeft(c.stepEnd)}</div></div>`;
+  if (c.step === 'wzW') return `<div class="stepline big">✍️ ${esc(P(c.vs[0]).name)} y ${esc(P(c.vs[1]).name)} escriben sus respuestas · ⏳ ${cd} s</div>`;
+  if (c.step === 'wzRev' && !c.result) return `<div class="stepline">📊 Resultados · el premio se aplica solo en ${cd} s</div>`;
   if (c.step === 'tkR') return `<div class="ready"><div class="rq">¡Dedos listos, ${esc(P(c.vs[0]).name)} y ${esc(P(c.vs[1]).name)}! La frase aparece en</div><div class="rbig cdn" data-end="${c.stepEnd}">${hostLeft(c.stepEnd)}</div></div>`;
   if (c.step === 'tkW') return `<div class="stepline big">⌨️ ${esc(P(c.vs[0]).name)} y ${esc(P(c.vs[1]).name)} escriben · ⏳ ${cd} s</div>`;
   if (c.step === 'tkDone') return `<div class="stepline">📊 Comparando con la frase…</div>`;
@@ -2367,7 +2436,7 @@ const TUT = (() => {
     { ic: '🔎', t: 'Simón dice', tx: 'Aparece una orden y el reloj arranca solo. Búscalo, muéstralo a la cámara y toca <b>«🙋 ¡Lo tengo!»</b>. El <b>anfitrión verifica</b>: el reloj no decide.',
       v: `<div class="tsimon">🔎 Trae una cuchara</div><div class="tflow"><span class="tbtn">🙋 ¡Lo tengo!</span><span class="tarrow">→</span><span class="twait">⏳ Esperando que el anfitrión verifique…</span><span class="tarrow">→</span><span class="tyes">✅</span><span class="tno">❌</span></div>` },
     { ic: '⚔️', t: 'Duelos', tx: 'Eliges a un rival y compiten cara a cara. Ganador +5 🍪 · perdedor +1 🍪.',
-      v: `<div class="tduels"><div class="tduel"><b>⏱️ Contrarreloj</b><small>El juego elige la categoría; los 2 escriben palabras a la vez</small><div class="tws"><span>reno</span><span>trineo</span><span class="x">nieve</span></div></div><div class="tduel"><b>⌨️ Teclado veloz</b><small>Copia la frase en tu caja de texto y pulsa Enviar</small><div class="tchat"><span>Feliz Navidad equipo…</span><em>Enviar ➤</em></div></div><div class="tduel"><b>🔎 Simón · 🧮 Cálculo · 🎬 Emoji-cine</b><small>¡y más! El anfitrión confirma al ganador</small></div></div>` },
+      v: `<div class="tduels"><div class="tduel"><b>⏱️ Contrarreloj</b><small>El juego elige la categoría; los 2 escriben palabras a la vez</small><div class="tws"><span>reno</span><span>trineo</span><span class="x">nieve</span></div></div><div class="tduel"><b>⌨️ Teclado veloz</b><small>Copia la frase en tu caja de texto y pulsa Enviar</small><div class="tchat"><span>Feliz Navidad equipo…</span><em>Enviar ➤</em></div></div><div class="tduel"><b>🧮 Cálculo · 🎬 Emoji-cine</b><small>Los 2 escriben sus respuestas en su pantalla; el juego las revisa y saca al ganador</small></div><div class="tduel"><b>🔎 Simón dice</b><small>¡y más! El anfitrión verifica quién lo consiguió</small></div></div>` },
     { ic: '🎭', t: 'Retos de grupo', tx: 'Todos participan adivinando.',
       v: `<div class="tgrid g3">${[['🎭', 'Mímica', 'Actúas en secreto 60 s; el que adivina +1 🍪', '#a855f7'], ['🧠', 'Adivina', 'Describes sin decir la palabra ni las prohibidas', '#ec4899'], ['🎶', 'Tararea', 'Solo tú ves el villancico; los demás votan cuál es', '#e11d48'], ['👥', '¿Quién del equipo?', 'Piensas en alguien en secreto; ¿coincide con el voto?', '#14b8a6']].map(x => `<div class="tcell wide" style="--c:${x[3]}"><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>` },
     { ic: '🛍️', t: 'Tienda de Santa', tx: 'Al caer en la Tienda compras con tus galletas. ¡Hay objetos para ti y contra tus rivales!',

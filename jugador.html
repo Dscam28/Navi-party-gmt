@@ -491,94 +491,77 @@ body.online.hassecret #myBar{top:auto;bottom:156px}
 
 /* v14: animaciones en pausa si la pestaña está oculta */
 .pz *,.pz *::before,.pz *::after{animation-play-state:paused!important}
-/* ===== Tutorial «Cómo jugar» ===== */
+/* ===== Tutorial «Cómo jugar» v16 (guía visual) ===== */
 .tutroot{font-family:var(--txt);color:#1e1b4b;display:flex;align-items:center;justify-content:center}
 .tutroot *{box-sizing:border-box}
-.tbox{width:min(1040px,96vw);height:min(680px,94vh);background:linear-gradient(180deg,#fffdf5,#fff4dc);border-radius:28px;border:5px solid #ffd54a;box-shadow:0 30px 80px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden}
-.thead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:linear-gradient(90deg,#b91c1c,#dc2626 40%,#15803d);color:#fff}
-.tlogo{font-family:var(--fun);font-weight:700;font-weight:700;font-size:22px;letter-spacing:1px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
-.tclose{border:none;background:rgba(255,255,255,.2);color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.tbox{width:min(1280px,97vw);height:min(860px,96vh);background:linear-gradient(180deg,#fffdf5,#fff4dc);border-radius:26px;border:5px solid #ffd54a;box-shadow:0 30px 80px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 8px 18px;background:linear-gradient(90deg,#b91c1c,#dc2626 40%,#15803d);color:#fff;flex:none}
+.tlogo{font-family:var(--fun);font-weight:700;font-weight:700;font-size:24px;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.3);white-space:nowrap}
+.thb{display:flex;gap:8px;align-items:center}
+.tidxb{font:900 16px var(--txt);border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tidxb.on,.tidxb:hover{background:#ffd54a;color:#7a2e00;border-color:#ffd54a}
+.tclose{border:none;background:rgba(255,255,255,.2);color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer;flex:none}
 .tclose:hover{background:rgba(255,255,255,.35)}
-.tprog{height:8px;background:#fde68a}
+.tprog{height:8px;background:#fde68a;flex:none}
 .tpf{height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);transition:width .35s ease}
-.tslide{flex:1;min-height:0;overflow:auto;padding:14px 30px 6px}
-.tin{display:flex;flex-direction:column;align-items:center;text-align:center;animation:tIn .35s ease}
-@keyframes tIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
-.tic{font-size:58px;line-height:1.1;font-family:var(--emoji)}
-.ttl{font-family:var(--fun);font-weight:700;font-weight:700;font-size:40px;line-height:1.1;color:#b91c1c;margin:2px 0 6px}
-.ttx{font-size:21px;line-height:1.35;font-weight:700;max-width:820px;color:#3b2f63}
-.ttx b{color:#15803d}
-.tvis{margin-top:16px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.tfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#fff7e0;border-top:2px solid #fde68a}
-.tnav{font:900 19px var(--txt);border:none;border-radius:999px;padding:12px 24px;cursor:pointer;background:#e2e8f0;color:#334155;min-width:160px}
+.tmeta{flex:none;padding:5px 18px;font-size:14px;font-weight:800;color:#92400e;background:#fff7e0;border-bottom:1px solid #fde68a}
+.tmeta b{color:#b91c1c}
+.tslide{flex:1;min-height:0;overflow:auto;padding:14px 18px 10px}
+.tin{animation:tIn .3s ease}
+@keyframes tIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.tic{font-size:52px;line-height:1.1;font-family:var(--emoji)}
+.ttl{font-family:var(--fun);font-weight:700;font-weight:700;font-size:30px;line-height:1.1;color:#b91c1c;margin:2px 0 8px}
+.ttx{font-size:18px;line-height:1.4;font-weight:700;color:#3b2f63;margin-bottom:8px}
+.ttx b,.tqa b,.tgrp b{color:#15803d}
+/* índice */
+.tidxh{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tcat{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;text-align:left;border:3px solid #fde68a;background:#fff;border-radius:18px;padding:10px 12px;cursor:pointer;box-shadow:0 4px 0 #f5d48a;font-family:var(--txt);color:#1e1b4b}
+.tcat:hover{border-color:#22c55e;transform:translateY(-2px)}
+.tci{grid-row:1/4;font-size:34px;font-family:var(--emoji);align-self:center}
+.tct{font:900 18px var(--txt);color:#b91c1c}
+.tcd{font-size:14px;font-weight:700;color:#4b5563}
+.tcn{font-size:12px;font-weight:900;color:#16a34a}
+/* paso: captura + explicación */
+.tstep{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:18px;align-items:start}
+.tstep.noimg-step{grid-template-columns:1fr;max-width:860px;margin:0 auto}
+.tfig{margin:0;position:sticky;top:0}
+.tshot{position:relative;width:100%;border-radius:14px;overflow:hidden;border:3px solid #1e1b4b;background:#1b1145;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tshot img{display:block;width:100%;height:100%;object-fit:contain}
+.tnoimg{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;padding:20px}
+.tshot.noimg img{display:none}.tshot.noimg .tnoimg{display:flex}
+.tshot{cursor:zoom-in}
+.tzoom{position:absolute;inset:0;z-index:5;background:#120c34;overflow:auto;padding:10px;cursor:zoom-out}
+.tzoom .tshot{width:max(100%,980px);cursor:zoom-out}
+.tzh{color:#ffe9a0;font-weight:900;font-size:15px;margin:0 0 8px;position:sticky;left:0}
+.tfig figcaption{font-size:12px;font-weight:800;color:#92400e;margin-top:5px;text-align:center}
+.tmk{position:absolute;border:3px solid #ffd54a;border-radius:10px;box-shadow:0 0 0 3px rgba(220,38,38,.85),0 0 18px 4px rgba(255,213,74,.8);animation:tmkP 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes tmkP{50%{box-shadow:0 0 0 3px rgba(220,38,38,.85),0 0 4px 1px rgba(255,213,74,.5)}}
+.tbn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dc2626;color:#fff;font:900 15px var(--txt);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);flex:none}
+.tmk>.tbn{position:absolute;left:-14px;top:-14px}
+.tmk>.tbn::after{content:'';position:absolute;right:-9px;bottom:-7px;border:6px solid transparent;border-left-color:#dc2626;transform:rotate(45deg)}
+.tsec{font-size:13px;font-weight:900;color:#16a34a;text-transform:uppercase;letter-spacing:.5px}
+.tgrp{background:#ecfdf5;border:2px dashed #22c55e;border-radius:12px;padding:8px 10px;font-size:15px;font-weight:700;color:#14532d;margin-bottom:8px;line-height:1.35}
+.tlegend{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:5px}
+.tlegend li{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;background:#fff;border:2px solid #fde68a;border-radius:10px;padding:5px 8px}
+.tqa{margin:0;display:flex;flex-direction:column;gap:6px}
+.tq{background:#fff;border-left:5px solid #f59e0b;border-radius:10px;padding:6px 10px}
+.tq.warn{border-left-color:#dc2626;background:#fff1f2}
+.tq dt{font-size:13px;font-weight:900;color:#92400e}
+.tq dd{margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.35;color:#1e1b4b}
+.tlist{margin:8px 0 0;padding-left:20px;font-size:14px;font-weight:700;line-height:1.45;color:#3b2f63}
+.tbig{margin-top:14px;font-size:22px}
+/* pie */
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#fff7e0;border-top:2px solid #fde68a;flex:none}
+.tnav{font:900 17px var(--txt);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;background:#e2e8f0;color:#334155;min-width:130px;white-space:nowrap}
 .tnav.main{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;box-shadow:0 4px 0 #14532d}
 .tnav:disabled{opacity:.4;cursor:default}
-.tdotsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.tdotsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;min-width:0}
 .tdot{width:13px;height:13px;border-radius:50%;border:none;background:#e5d7a8;cursor:pointer;padding:0}
 .tdot.done{background:#86efac}.tdot.on{background:#dc2626;transform:scale(1.35)}
-.tcount{margin-left:8px;font-weight:900;color:#92400e;font-size:16px}
-/* piezas visuales */
-.tpath{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
-.tsq{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fde68a);border:3px solid #f59e0b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-family:var(--emoji);box-shadow:0 4px 0 #b45309}
-.tsq small{font:900 13px var(--txt);color:#92400e}
-.tsq.goal{background:radial-gradient(circle at 35% 30%,#fff,#facc15);border-color:#ca8a04;width:74px;height:74px}
-.tsq.big{width:96px;height:96px;font-size:40px}
-.tdots{color:#f59e0b;font-weight:900;font-size:22px}
-.trow{display:flex;gap:10px;align-items:center}
-.ttok{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-family:var(--emoji);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.tnote,.tnote2{font-weight:800;color:#6b5b95;font-size:17px}
-.tturn{display:flex;gap:14px}
-.tchipT{padding:8px 16px;border-radius:999px;background:#1e293b;color:#fff;font-weight:900;font-size:18px}
-.tchipT.me{background:#16a34a}
-.tbar{width:min(720px,100%);padding:12px 16px;border-radius:18px;background:linear-gradient(180deg,#ffd54a,#f59e0b);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;gap:14px;color:#3b1d00}
-.tbar.gray{background:#e2e8f0;color:#475569}
-.tbtn{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(180deg,#ef4444,#b91c1c);color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 0 #7f1d1d;white-space:nowrap}
-.tdice{display:flex;align-items:center;gap:22px}
-.tdie{width:96px;height:96px;border-radius:20px;background:#fff;border:4px solid #e11d48;font-size:84px;line-height:84px;color:#e11d48;text-align:center;box-shadow:0 6px 0 #9f1239}
-.tarrow{font-size:34px;font-weight:900;color:#f59e0b}
-.texact{padding:12px 18px;border-radius:16px;background:#e0f2fe;border:3px solid #0ea5e9;font-weight:900;font-size:19px;color:#075985}
-.tgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;width:100%}
-.tgrid.g3{grid-template-columns:repeat(2,1fr);max-width:820px}
-.tcell{background:#fff;border-radius:14px;border:3px solid var(--c);padding:6px 4px;display:flex;flex-direction:column;align-items:center;min-width:0}
-.tcell i{font-style:normal;font-size:30px;font-family:var(--emoji)}
-.tcell b{font-size:15px;color:var(--c);font-weight:900;line-height:1.1}
-.tcell small{font-size:12.5px;font-weight:700;color:#64748b;line-height:1.15}
-.tcell.wide{flex-direction:row;gap:12px;text-align:left;padding:10px 14px}
-.tcell.wide i{font-size:40px}.tcell.wide b{font-size:20px;display:block}.tcell.wide small{font-size:15px}
-.tq{font-weight:900;font-size:22px;color:#1e1b4b}
-.topts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(700px,100%)}
-.topt{padding:12px 16px;border-radius:14px;background:#ede9fe;border:3px solid #c4b5fd;font-weight:800;font-size:19px;text-align:left}
-.topt b{color:#7c3aed}.topt.sel{background:#dcfce7;border-color:#16a34a}
-.tconf{padding:10px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:900;font-size:19px}
-.thelps{display:flex;gap:14px}
-.thelp{width:220px;padding:14px;border-radius:18px;background:#fff7e6;border:3px solid #f59e0b;display:flex;flex-direction:column;align-items:center}
-.thelp i{font-style:normal;font-size:40px;font-family:var(--emoji)}.thelp b{font-size:22px;color:#b45309}.thelp small{font-weight:800;color:#78350f;font-size:15px}
-.tvote{width:min(620px,100%);display:flex;flex-direction:column;gap:8px}
-.tvb{position:relative;height:46px;border-radius:12px;background:#e2e8f0;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:900;font-size:19px}
-.tvb.top{outline:3px solid #0d9488}
-.tvf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5eead4,#14b8a6)}
-.tvb span,.tvb b{position:relative}
-.tsimon{font-family:var(--fun);font-weight:700;font-weight:700;font-size:44px;color:#dc2626;padding:8px 24px;border:4px dashed #fca5a5;border-radius:18px;background:#fff}
-.tflow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
-.twait{padding:10px 14px;border-radius:14px;background:#fff7e6;border:3px dashed #f59e0b;font-weight:900;color:#92400e;font-size:17px}
-.tyes,.tno{font-size:34px;font-family:var(--emoji)}
-.tduels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
-.tduel{background:#fff;border:3px solid #dc2626;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:center}
-.tduel b{font-size:19px;color:#b91c1c}.tduel small{font-weight:700;color:#64748b;font-size:14.5px;line-height:1.25}
-.tws{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.tws span{padding:3px 10px;border-radius:999px;background:#fee2e2;font-weight:800}.tws span.x{text-decoration:line-through;opacity:.5}
-.tchat{display:flex;gap:6px;background:#f1f5f9;border-radius:999px;padding:5px;width:100%}.tchat span{flex:1;background:#fff;border-radius:999px;padding:6px 10px;font-weight:800;font-size:14px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tchat em{font-style:normal;background:#16a34a;color:#fff;border-radius:999px;padding:6px 10px;font-weight:900;font-size:14px}
-.tshop{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;width:100%}
-.tprod{background:#fff;border-radius:14px;border:3px solid #fcd34d;padding:8px 4px;display:flex;flex-direction:column;align-items:center;min-width:0}
-.tprod i{font-style:normal;font-size:32px;font-family:var(--emoji)}.tprod b{font-size:14px;line-height:1.1;color:#92400e}.tprod small{font-size:12.5px;font-weight:700;color:#64748b;line-height:1.15}.tprod em{font-style:normal;margin-top:4px;background:#16a34a;color:#fff;border-radius:999px;padding:2px 10px;font-weight:900;font-size:14px}
-.tpm{display:flex;gap:16px}.tp{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:#f0fdf4;border:3px solid #16a34a;border-radius:16px;padding:12px 16px}.tp.bad{background:#fef2f2;border-color:#dc2626}.tp>b{font-size:20px}
-.tchip{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:17px;color:var(--c)}.tchip i{font-style:normal;font-family:var(--emoji)}
-.tpod{display:flex;align-items:flex-end;gap:10px}
-.tpd{width:150px;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;font-size:38px;font-family:var(--emoji);color:#fff}
-.tpd span{font:900 19px var(--txt)}.tpd b{font:900 17px var(--txt)}
-.tpd.p1{height:200px;background:linear-gradient(180deg,#facc15,#ca8a04)}.tpd.p2{height:160px;background:linear-gradient(180deg,#cbd5e1,#64748b)}.tpd.p3{height:130px;background:linear-gradient(180deg,#fdba74,#c2410c)}
-.tend{font-size:90px;font-family:var(--emoji)}
-@media (max-width:760px){.tgrid,.tshop{grid-template-columns:repeat(4,1fr)}.tduels{grid-template-columns:1fr}.ttl{font-size:30px}.ttx{font-size:17px}.thelps,.tpm{flex-direction:column}}
-/* embebido en jugador.html */
+.tdot.tsd{width:auto;height:auto;background:none;font-size:18px;font-family:var(--emoji);padding:2px}
+@media (max-width:900px){.tstep{grid-template-columns:1fr}.tfig{position:static}}
+@media (max-width:560px){#tut{padding:0!important}.tbox{width:100vw;height:100vh;height:100dvh;border-radius:0;border-width:0}.tlogo{font-size:19px}.tidxb{padding:6px 10px;font-size:14px}.ttl{font-size:24px}.tslide{padding:10px}.tnav{min-width:0;padding:10px 12px;font-size:15px}.tgrid{grid-template-columns:1fr 1fr}.tcat{grid-template-columns:1fr;padding:8px}.tci{grid-row:auto;font-size:26px}.tct{font-size:15px}.tcd{font-size:12px}.tdot.tsd{font-size:14px}.tdotsw{gap:3px}}
 #tutLayer{position:fixed;inset:0;z-index:9999;background:rgba(5,8,30,.72);display:none;align-items:center;justify-content:center}
 #tutLayer.on{display:flex}
 #tutBtn{position:absolute;left:28px;top:104px;z-index:46;font-family:var(--txt);font-weight:900;font-size:17px;border:2px solid #ffd54a;background:rgba(10,12,40,.8);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
@@ -588,6 +571,14 @@ body.online.hassecret #myBar{top:auto;bottom:156px}
 
 .logo .big{letter-spacing:1px;-webkit-text-stroke:1.5px #7a2e00}
 #splash .sT{-webkit-text-stroke:1.5px #7a2e00}
+/* v16: contorno detrás de TODAS las letras (sin trazos internos ni letras "montadas"), sin cortar la "y" y sin desbordar */
+.logo .big,#splash .sT{-webkit-text-stroke:0;letter-spacing:.5px;padding:0 .08em .16em;margin:0 -.08em -.16em;filter:drop-shadow(1.6px 0 0 #7a2e00) drop-shadow(-1.6px 0 0 #7a2e00) drop-shadow(0 1.6px 0 #7a2e00) drop-shadow(0 -1.6px 0 #7a2e00) drop-shadow(0 4px 0 #4a1a00) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#splash .sT{font-size:clamp(40px,7vw,84px);max-width:calc(100vw - 24px);filter:drop-shadow(2px 0 0 #7a2e00) drop-shadow(-2px 0 0 #7a2e00) drop-shadow(0 2px 0 #7a2e00) drop-shadow(0 -2px 0 #7a2e00) drop-shadow(0 6px 0 #4a1a00)}
+#splash{background:radial-gradient(circle at 50% 40%,rgb(52,28,120),rgb(6,6,22))}
+.logo{min-width:0}
+#splash .sTrow{display:flex;align-items:center;justify-content:center;gap:.25em;font-size:clamp(40px,7vw,84px);max-width:calc(100vw - 24px);margin:0 auto}
+#splash .sTrow .sT{font-size:1em;max-width:none;white-space:nowrap}
+#splash .sTe{font-family:var(--emoji);font-size:.8em;line-height:1;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))}
 
 </style>
 </head>
@@ -637,7 +628,7 @@ body.online.hassecret #myBar{top:auto;bottom:156px}
 </div>
 <div id="win"><div class="winIn"><div class="trophy">🏆</div><div class="wt">EL ELFO FAVORITO DE SANTA ES…</div><div class="wn" id="winName"></div><div class="wnote" id="winNote"></div><div class="podium" id="podium"></div></div></div>
 <canvas id="confetti"></canvas>
-<div id="splash"><div class="sIn"><div class="sT">🎄 GMT Navi-Party 🎄</div><div class="sS">LA CARRERA AL POLO NORTE</div>
+<div id="splash"><div class="sIn"><div class="sTrow"><span class="sTe">🎄</span><div class="sT">GMT Navi-Party</div><span class="sTe">🎄</span></div><div class="sS">LA CARRERA AL POLO NORTE</div>
 <div class="sCols">
   <div class="sCol"><div class="sQ">🏠 ¿Juegas desde tu casa?</div><div class="sD">Escribe el código de sala que te pasó el anfitrión</div>
     <div class="join"><input id="jCode" placeholder="NAVI-0000" maxlength="9" autocomplete="off" spellcheck="false"><button id="jGo">🌐 Unirme</button></div>
@@ -2528,66 +2519,250 @@ function initPlayer(){
 }
 window.GMTP = { get AST(){ return AST; }, get AUD(){ return AUD; }, get audioOn(){ return audioOn(); }, get S(){ return S; }, get V(){ return V; }, get has3d(){ return HAS3D && document.body.classList.contains('has3d'); } };
 (document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load("72px 'Anja Eliane accent'"), document.fonts.load('800 20px Nunito')]), new Promise(r => setTimeout(r, 1500))]).catch(() => {}) : Promise.resolve()).then(initPlayer);
-/* ================= TUTORIAL «Cómo jugar» (diapositivas; se usa en tutorial.html y embebido en jugador.html) ================= */
-const TUT = (() => {
-  const chip = (ic, t, c) => `<span class="tchip" style="--c:${c}"><i>${ic}</i>${t}</span>`;
-  const tok = (e, c) => `<span class="ttok" style="background:${c}">${e}</span>`;
-  const opt = (l, t, cls) => `<div class="topt ${cls || ''}"><b>${l})</b> ${t}</div>`;
-  const S = [
-    { ic: '🎄', t: '¡Bienvenido a la Carrera al Polo Norte!', tx: 'Llega a la casilla <b>30</b> antes que nadie… ¡y con muchas galletas 🍪!',
-      v: `<div class="tpath">${Array.from({ length: 10 }, (_, k) => `<span class="tsq ${k === 9 ? 'goal' : ''}">${k === 9 ? '🏆<small>30</small>' : k === 0 ? '🏁<small>1</small>' : `<small>${[4, 7, 10, 13, 16, 19, 22, 25][k - 1]}</small>`}</span>`).join('<span class="tdots">›</span>')}</div><div class="trow">${tok('🦌', '#ef4444')}${tok('🧝', '#f59e0b')}${tok('⛄', '#22c55e')}${tok('🐧', '#3b82f6')}<span class="tnote">Cada elfo tiene su ficha</span></div>` },
-    { ic: '🔄', t: 'Turnos', tx: 'Se juega por turnos. En tu turno tu pantalla te avisa; si no es tu turno, miras y te ríes 😄.',
-      v: `<div class="tturn"><span class="tchipT me">🎯 ¡Tu turno!</span><span class="tchipT">Turno de Valeria</span></div><div class="tbar">🎄 ¡Es tu turno, Steven! <span class="tbtn">🎲 ¡Tirar mi dado!</span></div><div class="tbar gray">👀 Turno de Valeria · tú observas</div>` },
-    { ic: '🎲', t: 'Tira el dado y avanza', tx: 'Toca <b>«🎲 ¡Tirar mi dado!»</b>. Tu ficha avanza sola. Para entrar a la meta necesitas el <b>número exacto</b>: si te pasas, no te mueves.',
-      v: `<div class="tdice"><div class="tdie">⚃</div><div class="tarrow">→</div><div class="tsq big">🔎<small>14</small></div></div><div class="texact">🎯 Casilla 27 → necesitas un <b>3</b> exacto · si sacas 5, te quedas en la 27</div>` },
-    { ic: '🗺️', t: 'Las casillas', tx: 'Cada casilla es una sorpresa. Al caer, la tarjeta aparece sola.',
-      v: `<div class="tgrid">${[['⚡', 'Rápido', 'pregunta A-B-C-D', '#f59e0b'], ['🌎', 'Cultural', 'de nuestros países', '#0ea5e9'], ['🎭', 'Mímica', 'actúa sin hablar', '#a855f7'], ['🧠', 'Adivina', 'describe la palabra', '#ec4899'], ['👥', '¿Quién?', 'voto del equipo', '#14b8a6'], ['🎶', 'Tararea', 'adivinen el villancico', '#e11d48'], ['🔎', 'Simón dice', 'trae o haz algo', '#dc2626'], ['⚔️', 'Duelo', 'reta a un rival', '#b91c1c'], ['🎁', 'Sorpresa', 'dado de la suerte', '#9333ea'], ['🛍️', 'Tienda', 'compra objetos', '#16a34a'], ['🚡', 'TelefériQo', '+3 y juega la casilla', '#0284c7'], ['🔄', 'Atrás', 'retrocede 2-4', '#7c3aed'], ['⏸️', 'Pierde turno', 'o paga 3 🍪', '#475569'], ['🏆', 'Meta', 'número exacto', '#ca8a04']].map(x => `<div class="tcell" style="--c:${x[3]}"><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>` },
-    { ic: '🅰️', t: 'Preguntas de opción múltiple', tx: 'Tras <b>3, 2, 1</b> aparecen 4 opciones. Toca una y pulsa <b>Confirmar</b>. Acierta: ganas 🍪. Falla: retrocedes 1-3 casillas.',
-      v: `<div class="tq">¿Qué reno de Santa tiene la nariz roja?</div><div class="topts">${opt('A', 'Cometa')}${opt('B', 'Rodolfo', 'sel')}${opt('C', 'Bromista')}${opt('D', 'Relámpago')}</div><div class="tconf">✅ Confirmar respuesta B</div>` },
-    { ic: '🆘', t: 'Ayudas (solo en tu turno)', tx: 'En tu pregunta verás 3 ayudas. Cada una se usa <b>una vez por pregunta</b> y cuesta galletas.',
-      v: `<div class="thelps"><div class="thelp"><i>💡</i><b>Pista</b><small>1 🍪 · gratis si tienes 0</small></div><div class="thelp"><i>✂️</i><b>50/50</b><small>quita 2 incorrectas · 2 🍪</small></div><div class="thelp"><i>📞</i><b>Amigo</b><small>+15 s · te sugiere una opción · 2 🍪</small></div></div><div class="tnote2">Los demás ven la pregunta, pero no las ayudas.</div>` },
-    { ic: '🗳️', t: 'Votaciones anónimas', tx: 'Cuando hay que votar, vota en tu pantalla. <b>Nadie ve quién votó qué</b>. Puedes cambiar tu voto hasta que acabe el tiempo.',
-      v: `<div class="tvote">${[['Valeria', 60], ['Andrés', 25], ['Camila', 15]].map((x, k) => `<div class="tvb ${k === 0 ? 'top' : ''}"><div class="tvf" style="width:${x[1]}%"></div><span>${x[0]}</span><b>${x[1]}%</b></div>`).join('')}</div><div class="tnote2">⏳ 20 s · se cierra sola · resultados para todos a la vez</div>` },
-    { ic: '🔎', t: 'Simón dice', tx: 'Aparece una orden y el reloj arranca solo. Búscalo, muéstralo a la cámara y toca <b>«🙋 ¡Lo tengo!»</b>. El <b>anfitrión verifica</b>: el reloj no decide.',
-      v: `<div class="tsimon">🔎 Trae una cuchara</div><div class="tflow"><span class="tbtn">🙋 ¡Lo tengo!</span><span class="tarrow">→</span><span class="twait">⏳ Esperando que el anfitrión verifique…</span><span class="tarrow">→</span><span class="tyes">✅</span><span class="tno">❌</span></div>` },
-    { ic: '⚔️', t: 'Duelos', tx: 'Eliges a un rival y compiten cara a cara. Ganador +5 🍪 · perdedor +1 🍪.',
-      v: `<div class="tduels"><div class="tduel"><b>⏱️ Contrarreloj</b><small>El juego elige la categoría; los 2 escriben palabras a la vez</small><div class="tws"><span>reno</span><span>trineo</span><span class="x">nieve</span></div></div><div class="tduel"><b>⌨️ Teclado veloz</b><small>Copia la frase en tu caja de texto y pulsa Enviar</small><div class="tchat"><span>Feliz Navidad equipo…</span><em>Enviar ➤</em></div></div><div class="tduel"><b>🧮 Cálculo · 🎬 Emoji-cine</b><small>Los 2 escriben sus respuestas en su pantalla; el juego las revisa y saca al ganador</small></div><div class="tduel"><b>🔎 Simón dice</b><small>¡y más! El anfitrión verifica quién lo consiguió</small></div></div>` },
-    { ic: '🎭', t: 'Retos de grupo', tx: 'Todos participan adivinando.',
-      v: `<div class="tgrid g3">${[['🎭', 'Mímica', 'Actúas en secreto 60 s; el que adivina +1 🍪', '#a855f7'], ['🧠', 'Adivina', 'Describes sin decir la palabra ni las prohibidas', '#ec4899'], ['🎶', 'Tararea', 'Solo tú ves el villancico; los demás votan cuál es', '#e11d48'], ['👥', '¿Quién del equipo?', 'Piensas en alguien en secreto; ¿coincide con el voto?', '#14b8a6']].map(x => `<div class="tcell wide" style="--c:${x[3]}"><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>` },
-    { ic: '🛍️', t: 'Tienda de Santa', tx: 'Al caer en la Tienda compras con tus galletas. ¡Hay objetos para ti y contra tus rivales!',
-      v: `<div class="tshop">${[['❄️', 'Bola de Nieve', 4, 'rival −2 casillas'], ['🧊', 'Trampa de Hielo', 6, 'rival pierde turno'], ['📜', 'Orden de Simón', 3, 'rival: Simón difícil'], ['💰', 'Saco del Grinch', 3, 'quita 2 🍪'], ['🧦', 'Calcetín Escudo', 3, 'te protege 1 vez'], ['🍭', 'Bastón', 3, '+3 a tu tirada'], ['🛎️', 'Campana', 4, 'repite un reto']].map(x => `<div class="tprod"><i>${x[0]}</i><b>${x[1]}</b><small>${x[3]}</small><em>${x[2]} 🍪</em></div>`).join('')}</div><div class="tnote2">1 ataque por visita · cada rival recibe máx. 1 ataque por ronda · los finalistas son inmunes</div>` },
-    { ic: '⚖️', t: 'Premios y castigos', tx: 'Las galletas son tus puntos y tu dinero.',
-      v: `<div class="tpm"><div class="tp"><b>Premios</b>${chip('✅', 'Reto superado +3 a +5 🍪', '#16a34a')}${chip('⚔️', 'Duelo ganado +5 🍪', '#16a34a')}${chip('🎁', 'Sorpresas y regalos', '#16a34a')}</div><div class="tp bad"><b>Castigos</b>${chip('❌', 'Fallar: retrocedes 1-3', '#dc2626')}${chip('🔄', 'Casillas Atrás 2-4', '#dc2626')}${chip('⏸️', 'Pierdes turno (o pagas 3 🍪)', '#dc2626')}</div></div><div class="tnote2">🧦 El Calcetín Escudo te salva de un ataque o casilla mala · la última ronda vale doble</div>` },
-    { ic: '🏆', t: '¿Quién gana?', tx: 'Los <b>3 primeros</b> en llegar al Polo Norte son finalistas (+6, +4, +2 🍪). Entre ellos, <b>gana quien tenga más galletas</b>. El podio se completa con quienes tengan <b>más galletas</b>, aunque no hayan llegado.',
-      v: `<div class="tpod"><div class="tpd p2">🥈<span>Valeria</span><b>18 🍪</b></div><div class="tpd p1">🥇<span>Steven</span><b>21 🍪</b></div><div class="tpd p3">🥉<span>Andrés</span><b>15 🍪</b></div></div><div class="tnote2">Si se acaban las rondas, ganan los finalistas que haya; si nadie llegó, el más cercano a la meta.</div>` },
-    { ic: '🎉', t: '¡Listo para jugar!', tx: 'Puedes volver a ver este tutorial cuando quieras con el botón <b>«❓ Cómo jugar»</b>.', v: `<div class="tend">🎅🦌🎄</div>`, end: true },
+/* v16: posiciones (en %) de los elementos reales en cada captura del tutorial (pwtest/v16/cap.js) */
+const TUTM = {"turno":[1275,270,[[48.7,75.87,23.7,18.59]]],"mc-cuenta":[1275,586,[null]],"mc-opciones":[1275,651,[[14.76,20.98,42.01,27.2],[14.76,55.81,13.55,11.45],[28.98,56.03,13.55,11.45],[43.21,56.03,13.55,11.45]]],"mc-elegida":[1275,651,[[14.34,28,42.85,6.09],[14.76,49.51,21.54,5.2]]],"mc-observa":[1275,610,[[14.76,52.86,42.01,5.67]]],"mc-ayudas":[1275,650,[[14.76,56.11,13.55,11.2],[14.76,21.01,42.01,5.98]]],"mc-amigo-elige":[1275,670,[[14.76,66.43,42.01,4.73]]],"mc-amigo-sugiere":[1275,656,[[14.76,55.51,42.01,12.95]]],"mc-correcta":[680,521,[[4.92,38.59,90.16,8.54]]],"rap-opciones":[1275,640,[[14.76,21.34,42.01,27.66],[14.76,56.98,13.55,11.65]]],"mc-incorrecta":[680,474,[[4.92,42.37,90.16,9.38],[6.24,31.71,87.53,9.1]]],"mimica":[1275,583,[[0.94,83.82,98.12,14.53]]],"mimica-observa":[1275,583,[[0.94,87.92,98.12,10.43]]],"mimica-reloj":[1275,561,[null]],"adivina":[1275,583,[[0.94,82.64,98.12,15.71]]],"tararea":[1275,583,[[0.94,87.63,98.12,10.72]]],"tararea-voto":[1275,550,[[52.83,88.07,13.78,4.66],[88.89,90.8,9.04,5.02]]],"equipo-secreto":[1275,597,[[57.13,90.08,7.67,6.43]]],"equipo-voto":[1275,550,[[65.43,88.07,7.67,6.98],[88.21,93.12,9.72,5.02]]],"voto-guardado":[1275,568,[[84.13,88.96,13.8,7.29]]],"interaccion":[1275,593,[[65.77,91.09,4.74,4.32]]],"interaccion-marcado":[1275,593,[null]],"interaccion-simple":[1275,550,[]],"absurdo":[1275,587,[]],"absurdo-observa":[1275,587,[]],"simon":[1275,644,[[14.76,48.12,42.01,20.98],[61.79,89.79,19.14,8]]],"simon-verifica":[1275,680,[null]],"duelo-elige":[1275,550,[null]],"duelo-teclado":[1275,640,[[15.32,36.74,33.24,6.08],[49.01,36.74,7.19,6.08]]],"duelo-categorias":[1275,679,[[15.49,43.61,32.09,6.05],[48.03,43.61,8,6.05]]],"duelo-calculo":[1275,686,[[45.19,24.87,10.73,6.83],[48.07,52.18,8.69,5.46]]],"duelo-emoji":[1275,720,[[38.98,24.84,16.94,5.6],[48.07,60.58,8.69,5.2]]],"duelo-verbal":[1275,603,[]],"duelo-simon":[1275,678,[[14.76,55.79,42.01,19.92],[61.89,90.34,18.92,7.51]]],"sorpresa":[1275,550,[]],"carta-elegir":[1275,580,[[23.56,38.43,7.83,6.46]]],"tienda":[1275,655,[null,[65.08,90.48,22.77,6.84]]],"pierde-turno":[1275,554,[[69.2,88.36,19.19,8.84]]],"aviso-teleferico":[712,179,[[1.69,6.69,96.63,86.62]]],"aviso-atras":[712,208,[[1.69,5.77,96.63,88.47]]],"aviso-proteccion":[712,208,[[1.69,5.77,96.63,88.47]]],"aviso-exacto":[712,179,[[1.69,6.69,96.63,86.62]]],"podio":[1280,720,[[22.64,56.08,54.73,34.72]]],"sorpresa-elige":[1275,600,[[23.56,43.94,7.83,6.24]]]};
+/* ===== Tutorial «Cómo jugar» v16: guía visual por categorías con capturas reales (datos de EJEMPLO) =====
+   API: TUT.mount(root, { onClose })  ·  imágenes en tut/*.webp  ·  posiciones de los recuadros en TUTM (tut-marks.js) */
+const TUT = (function(){
+  const Q = ['❓ ¿Qué significa?', '👉 ¿Qué debes hacer?', '🖐️ ¿Cómo interactúas?', '🔘 Botones', '⏭️ ¿Qué pasa después?'];
+  const SECS = [
+    { id: 'inicio', ic: '🎄', t: 'Bienvenida', d: 'Cómo funciona una partida', steps: [
+      { t: '¡Bienvenido a la carrera al Polo Norte!', intro: true, tx: 'Es un juego de tablero navideño de 30 casillas. Por turnos tiras el dado, avanzas y cumples la carta de la casilla. Ganas 🍪 galletas, compras en la Tienda de Santa y buscas llegar a la 🏆 META. En esta guía verás <b>cada tipo de carta con capturas reales de tu pantalla</b> (con contenido de ejemplo).', list: ['Usa <b>Siguiente ▶</b> y <b>◀ Atrás</b>, o las flechas del teclado.', 'Toca <b>☰ Índice</b> para saltar a cualquier categoría.', 'Ciérralo con <b>✕</b> y vuelve a abrirlo cuando quieras con <b>«❓ Cómo jugar»</b> (arriba a la izquierda del tablero). Abrirlo no pausa ni cambia la partida.'] },
+      { t: 'Tu turno y el dado', img: 'turno', mk: [[0, 'Tu botón para tirar el dado']], qa: [
+        'La barra de abajo te avisa: «🎄 ¡Es tu turno…!». Si no es tu turno verás «👀 Turno de… · tú observas».',
+        'Toca «🎲 ¡Tirar mi dado!».',
+        'El dado gira en pantalla y tu ficha avanza sola por el tablero.',
+        '«🎲 ¡Tirar mi dado!» (solo aparece en tu turno).',
+        'Caes en una casilla y su carta aparece en la pantalla de todos.'] } ] },
+    { id: 'preg', ic: '❓', t: 'Preguntas', d: '⚡ Rápido y 🌎 Cultural', steps: [
+      { t: 'Preguntas: ⚡ Rápido y 🌎 Cultural', img: 'mc-cuenta', group: 'Funcionan igual: 4 opciones (A, B, C, D) y solo responde quien tiene el turno. Cambian el tiempo y el castigo: <b>⚡ Rápido</b> 15 s · <b>🌎 Cultural</b> 30 s. En las dos: acertar <b>+3 🍪</b>; si fallas retrocedes según la dificultad de la tarjeta (Fácil 1, Media 2, Difícil 3 casillas).', qa: [
+        'Una pregunta de cultura (Ecuador, Perú, Colombia, Venezuela y El Salvador).',
+        'Lee la pregunta mientras corre la cuenta «¡Prepárate! Las opciones aparecen en…».',
+        'Aún no puedes tocar nada: espera a que aparezcan las opciones.',
+        'Ninguno todavía.',
+        'Aparecen las 4 opciones y arranca el reloj.'] },
+      { t: 'Elige una opción', img: 'mc-opciones', mk: [[0, 'Las 4 opciones: toca una'], [1, 'Botones de ayuda (ver sección 🆘)']], qa: [
+        'Es tu momento de responder.',
+        'Toca la opción que crees correcta.',
+        'Toca directamente sobre A, B, C o D en tu pantalla.',
+        'Las opciones y el botón «👆 Toca una opción», que se activa al elegir.',
+        'La opción queda marcada y aparece el botón para confirmar.'] },
+      { t: 'Confirma tu respuesta', img: 'mc-elegida', mk: [[0, 'Tu elección: «✔ tu elección»'], [1, 'Botón «✅ Confirmar respuesta»']], qa: [
+        'Tu respuesta aún NO se envió: solo está elegida.',
+        'Revisa y pulsa «✅ Confirmar respuesta B» (la letra es la que elegiste).',
+        'Puedes cambiar de opción hasta confirmar. Si se acaba el tiempo, vale tu última selección.',
+        '«✅ Confirmar respuesta …».',
+        'Se revela si acertaste.'] },
+      { t: 'Acierto ✅', img: 'mc-correcta', mk: [[0, 'Respuesta correcta en verde ✅']], qa: [
+        'Acertaste.', 'Nada: el juego lo aplica solo.', 'Verás «✔ ¡Lo logró!» y tu premio.', 'Ninguno.',
+        'Ganas +3 🍪 (y si un amigo te ayudó, él gana +1 🍪). Pasa el turno.'] },
+      { t: 'Fallo ❌', img: 'mc-incorrecta', mk: [[0, 'Esta era la correcta'], [1, 'Tu respuesta ❌']], qa: [
+        'No acertaste.', 'Nada: mira cuál era la correcta.', 'Verás «¡Casi! 👏», tu opción con ❌ y la correcta con ✅.', 'Ninguno.',
+        'Retrocedes 1, 2 o 3 casillas según la dificultad (Fácil, Media, Difícil). Pasa el turno.'] },
+      { t: 'Cuando responde otro', img: 'mc-observa', mk: [[0, 'Ves que el otro ya marcó una opción']], qa: [
+        'Es el turno de otro jugador: solo él puede responder.', 'Mira y apoya 😄', 'Tu pantalla muestra «👀 Responde … · ✋ ya marcó una opción…».',
+        'Ninguno (salvo que te llame como 📞 Amigo).', 'Verás el resultado al mismo tiempo que él.'] } ] },
+    { id: 'ayudas', ic: '🆘', t: 'Botones de ayuda', d: '💡 Pista · ✂️ 50/50 · 📞 Amigo', steps: [
+      { t: 'Los 3 botones de ayuda', img: 'mc-opciones', mk: [[1, '💡 Pista'], [2, '✂️ 50/50'], [3, '📞 Amigo']], help: true, qa: [
+        'Ayudas para las preguntas ⚡ Rápido y 🌎 Cultural.',
+        'Úsalas si dudas, ANTES de confirmar tu respuesta.',
+        'Tócalas en la tarjeta. Solo las ve y las usa <b>el jugador que tiene el turno</b>; los demás no las ven.',
+        '💡 Pista · ✂️ 50/50 · 📞 Amigo. Cada una se usa <b>una vez por pregunta</b>.',
+        'El botón usado se queda iluminado mostrando lo que obtuviste.'] },
+      { t: 'Pista y 50/50 usados', img: 'mc-ayudas', mk: [[0, 'La ayuda usada muestra su resultado'], [1, 'Opción quitada ✂️ (tachada)']], qa: [
+        '💡 Pista: aparece una pista escrita. ✂️ 50/50: se tachan 2 opciones incorrectas.',
+        'Úsalas y después elige y confirma como siempre.',
+        'Las opciones tachadas ya no se pueden tocar.',
+        '💡 Pista cuesta 1 🍪 (gratis si tienes 0 🍪). ✂️ 50/50 cuesta 2 🍪 («Necesitas 2 🍪» si no te alcanza).',
+        'Todos ven en su pantalla que usaste la ayuda.'] },
+      { t: '📞 Amigo: elige a quién llamar', img: 'mc-amigo-elige', mk: [[0, 'Toca al compañero que quieres llamar']], qa: [
+        'Pides ayuda a un compañero.', 'Toca «📞 Amigo» y luego el nombre del compañero.', 'Aparece la lista de jugadores debajo de las ayudas.',
+        '📞 Amigo: cuesta 2 🍪 y suma +15 s al reloj.', 'Tu amigo recibe la pregunta en su pantalla.'] },
+      { t: '📞 Amigo: lo que ve tu compañero', img: 'mc-amigo-sugiere', mk: [[0, 'El amigo toca la letra que sugiere']], qa: [
+        'Esta es la pantalla del amigo que llamaste.', 'Si te llaman: toca la letra que le sugieres.', 'Aparece «📞 ¡… te llamó! ¿Qué opción le sugieres?».',
+        'Las letras A, B, C, D (sin las quitadas por el 50/50).', 'Quien tiene el turno ve «Te sugiere la …», pero decide él. Si acierta, el amigo gana +1 🍪.'] } ] },
+    { id: 'mimica', ic: '🎭', t: 'Mímica y Adivina', d: 'La palabra secreta sale ABAJO, solo para ti', steps: [
+      { t: '🎭 Mímica', img: 'mimica', mk: [[0, '🤫 SOLO TÚ VES ESTO: lo que debes actuar']], group: '🎭 Mímica y 🧠 Adivina funcionan igual: tú ves algo secreto en la parte de ABAJO de tu pantalla y los demás adivinan. Solo cambia cómo lo das a entender.', qa: [
+        'Actúas algo SIN HABLAR y los demás adivinan qué es.',
+        'Lee abajo, en la franja «🤫 SOLO TÚ VES ESTO», lo que te tocó (y su categoría).',
+        'Cuando arranque el reloj (sale solo, en unos segundos) tienes 60 s: sin hablar y sin sonidos.',
+        'Ninguno: actúas frente a la cámara. Los demás gritan o escriben en el chat.',
+        'El anfitrión marca si lo adivinaron: tú +3 🍪 y quien adivinó +1 🍪.'] },
+      { t: '🧠 Adivina', img: 'adivina', mk: [[0, 'Tu palabra y las palabras prohibidas 🚫']], qa: [
+        'Describes una palabra secreta SIN decirla y los demás la adivinan.',
+        'Lee abajo «🧠 Tu palabra» y «🚫 No digas».',
+        'Tienes 60 s para describirla sin decir la palabra ni las prohibidas.',
+        'Ninguno: hablas por la videollamada.',
+        'El primero que acierte gana: tú +3 🍪 y quien adivinó +1 🍪.'] },
+      { t: 'Lo que ven los demás', img: 'mimica-observa', mk: [], qa: [
+        'Los demás ven la misma tarjeta, pero NUNCA la palabra secreta.',
+        'Mira la cámara y adivina.',
+        'Grita tu respuesta o escríbela en el chat.',
+        'Ninguno.',
+        'Si adivinas, ganas +1 🍪.'] } ] },
+    { id: 'tararea', ic: '🎶', t: 'Tararea el villancico', d: 'Tararea sin letra · votación', steps: [
+      { t: '🎶 Tararea el villancico', img: 'tararea', mk: [[0, 'Tu villancico secreto (abajo)']], qa: [
+        'Tarareas un villancico SIN letra y el equipo adivina cuál es.',
+        'Lee abajo tu villancico secreto (nadie más lo ve).',
+        'Cuando arranque el reloj, tararéalo 20 s: solo «na-na-na» o «mmm».',
+        'Ninguno: tarareas por la videollamada.',
+        'Los demás votan en su pantalla cuál es (15 s).'] },
+      { t: 'Votan los demás', img: 'tararea-voto', mk: [[0, 'Toca una opción para votar'], [1, 'Voto anónimo']], qa: [
+        'Votación para adivinar el villancico.',
+        'Toca el villancico que crees que es.',
+        'Tu voto es anónimo: nadie sabe qué votaste.',
+        'Las 4 opciones de la votación.',
+        'Si la opción más votada es la correcta: quien tarareó +3 🍪.'] } ] },
+    { id: 'votos', ic: '🗳️', t: 'Votaciones', d: '👥 ¿Quién del equipo? · 🤝 Dos verdades y un cuento', steps: [
+      { t: '👥 ¿Quién del equipo?', img: 'equipo-secreto', mk: [[0, 'Elige EN SECRETO']], group: '👥 ¿Quién del equipo? y 🤝 Dos verdades y un cuento siguen el mismo esquema: quien tiene el turno elige algo en secreto y los demás votan de forma anónima.', qa: [
+        'Una pregunta divertida sobre el equipo. Nadie lo dice en voz alta.',
+        'Si es tu turno: elige en secreto a quién crees que elegirá el equipo.',
+        'Toca un nombre en la barra de abajo («🤫 Elige EN SECRETO (nadie más lo ve, ni el anfitrión)»).',
+        'Los botones con el nombre de cada jugador.',
+        'Los demás votan (20 s) y se revela si coincides.'] },
+      { t: 'Votación anónima', img: 'equipo-voto', mk: [[0, 'Toca un nombre para votar'], [1, 'Anónimo']], qa: [
+        'Votas quién encaja mejor con la pregunta.', 'Toca un nombre antes de que acabe el tiempo.', 'Vota desde la tarjeta o la barra de abajo. Se ve «0/3 han votado · anónimo».',
+        'Los nombres de los jugadores.', 'Al cerrar la votación solo se ven los totales: el más votado +1 🍪; si quien tenía el turno coincide con el equipo, +3 🍪.'] },
+      { t: 'Voto guardado', img: 'voto-guardado', mk: [[0, 'Tu voto quedó guardado']], qa: [
+        'Tu voto ya cuenta.', 'Espera el resultado.', 'Nadie ve qué votaste: solo el número de votos.', 'Ninguno.', 'Se muestra el resultado a todos.'] },
+      { t: '🤝 Dos verdades y un cuento', img: 'interaccion', mk: [[0, 'Marca cuál dato será el inventado']], qa: [
+        'Cuentas 3 datos de tus Navidades: 2 verdad y 1 inventado.',
+        'Marca EN SECRETO cuál será el inventado (1, 2 o 3).',
+        'Toca el número en tu pantalla; luego cuenta los 3 datos en voz alta (30 s).',
+        'Los botones 1, 2, 3.',
+        'Los demás votan cuál es el inventado (anónimo, 20 s). Si NO lo descubren: +3 🍪.'] } ] },
+    { id: 'libres', ic: '😂', t: 'Retos libres', d: '😂 Reto absurdo · 🤝 Interacción', steps: [
+      { t: '😂 Reto absurdo y 🤝 Interacción', img: 'absurdo', mk: [], group: 'Estas cartas las saca el anfitrión con sus botones (no tienen casilla propia). Funcionan igual: haces el reto y el anfitrión marca si lo lograste.', qa: [
+        'Un reto loco o para conocernos mejor. ¡No hay forma de hacerlo mal!',
+        'Haz el reto en cámara o con la voz.',
+        'El reloj arranca solo; los demás reaccionan con 👍 o 😂 en el chat.',
+        'Ninguno.',
+        'Si lo haces: +3 🍪.'] } ] },
+    { id: 'simon', ic: '🔎', t: 'Simón dice', d: 'Muéstralo a la cámara · «🙋 ¡Lo tengo!»', steps: [
+      { t: '🔎 Simón dice', img: 'simon', mk: [[0, 'La orden de Simón'], [1, '«🙋 ¡Lo tengo!»']], qa: [
+        'Debes cumplir la orden antes de que se acabe el tiempo.',
+        'Busca o haz lo que pide la orden y muéstralo a la cámara.',
+        'Tras 3, 2, 1 el reloj arranca solo (20–30 s según dificultad).',
+        '«🙋 ¡Lo tengo!» para avisar que ya lo tienes.',
+        'El anfitrión verifica y decide. Si lo logras ganas 🍪 (según dificultad); si no, retrocedes 1 casilla.'] },
+      { t: 'Esperando al anfitrión', img: 'simon-verifica', mk: [], qa: [
+        'Ya avisaste: «⏳ Esperando que el anfitrión verifique…».', 'Sigue mostrándolo a la cámara.', 'El reloj solo marca el tiempo: decide el anfitrión.', 'Ninguno.', 'Verás el resultado en la tarjeta.'] } ] },
+    { id: 'duelos', ic: '⚔️', t: 'Duelos', d: 'Teclado veloz, Categorías, Cálculo, Emoji-cine y más', steps: [
+      { t: '⚔️ Elige a tu rival', img: 'duelo-elige', mk: [], group: 'Todos los duelos dan lo mismo: <b>Ganador +5 🍪 · Perdedor +1 🍪 · Empate +2 🍪 cada uno</b>. Cambia la forma de competir.', qa: [
+        'Caíste en ⚔️ Duelo: compites contra otro jugador.',
+        'Elige a quién retas.',
+        'Toca su nombre en la carta, o usa el botón de la barra de abajo.',
+        'Los nombres de los rivales · «🎲 Rival al azar».',
+        'El juego sortea el tipo de duelo y aparece «VS».'] },
+      { t: '⌨️ Teclado veloz', img: 'duelo-teclado', mk: [[0, 'Escribe aquí la frase'], [1, '«Enviar ➤»']], qa: [
+        'Copias una frase lo más exacta y rápido posible.',
+        'Tras 3, 2, 1 aparece «COPIA ESTA FRASE»: escríbela en la caja de texto de TU pantalla (30 s).',
+        'Tu % de avance se ve en vivo. Enter también envía.',
+        '«Enviar ➤». Al llegar a 0 se bloquea y se envía lo que tengas.',
+        'Gana la frase más exacta; si empatan, el más rápido.'] },
+      { t: '⏱️ Contrarreloj de categorías', img: 'duelo-categorias', mk: [[0, 'Escribe una palabra'], [1, '«➕ Añadir»']], qa: [
+        'Escribes todas las palabras que puedas de una categoría.',
+        'Escribe una palabra y añádela; repite hasta que acabe el tiempo (50 s).',
+        'Ambos escriben a la vez. «🙈 Tu rival no ve tu lista». Puedes borrar con ✖.',
+        '«➕ Añadir» (o Enter) · ✖ para quitar una palabra.',
+        'El anfitrión revisa; gana quien tenga más palabras válidas.'] },
+      { t: '🧮 Cálculo navideño y 🎬 Emoji-cine', img: 'duelo-calculo', mk: [[0, 'Escribe cada respuesta']], group: 'Cálculo navideño (3 operaciones, 40 s) y Emoji-cine navideño (3 películas en emojis, 45 s) se juegan igual.', qa: [
+        'Respondes 3 retos a la vez: operaciones o películas escritas con emojis.',
+        'Escribe cada resultado o título en su casilla.',
+        '«🙈 Nadie ve tus respuestas · puedes corregir hasta pulsar «Listo»».',
+        '«✅ Listo» cuando termines.',
+        'Gana quien tenga más correctas; si empatan, quien pulsó «Listo» primero.'] },
+      { t: '🎬 Emoji-cine navideño', img: 'duelo-emoji', mk: [[0, 'Escribe el título de la película']], qa: [
+        'Igual que Cálculo, pero adivinas películas.', 'Escribe el título de cada película.', 'Puedes corregir hasta pulsar «Listo».', '«✅ Listo».', 'Gana quien adivine más películas.'] },
+      { t: '🔎 Duelo Simón dice', img: 'duelo-simon', mk: [[0, 'La orden']], qa: [
+        'Los dos cumplen la misma orden de Simón.', 'Búscalo o hazlo y muéstralo a la cámara.', 'El reloj de 30 s arranca solo tras la cuenta.',
+        '«🙋 ¡Lo tengo!» para avisar.', 'El anfitrión decide quién lo consiguió primero.'] },
+      { t: '🗣️ Duelos cara a cara', img: 'duelo-verbal', mk: [], group: 'Piedra, papel o tijera · Palabra encadenada de comida · Mi abuela fue a Belén y trajo… : se juegan en voz alta.', qa: [
+        'Compiten hablando, por turnos, en la videollamada.', 'Sigue las reglas de la tarjeta (por ejemplo: decir una comida que empiece con la última letra).',
+        'Todo es en voz alta; el reloj arranca solo.', 'Ninguno.', 'El anfitrión marca quién ganó.'] } ] },
+    { id: 'sorpresa', ic: '🎁', t: 'Sorpresa', d: 'Dado de la suerte', steps: [
+      { t: '🎁 Sorpresa: dado de la suerte', img: 'sorpresa', mk: [], list: ['1 · ¡Bolsa de galletas! +5 🍪', '2 · ¡Objeto gratis! Se abre la Tienda y eliges 1 objeto sin pagar', '3 · ¡Viento de trineo! Avanzas 2 casillas', '4 · ¡El Grinch pasó por aquí! Pierdes 2 🍪 (el 🧦 Calcetín Escudo te salva)', '5 · ¡Espíritu navideño! Eliges a un compañero y los dos ganan 2 🍪', '6 · ¡Aguinaldo para todos! Todos ganan 2 🍪'], qa: [
+        'Se tira un dado de la suerte y sale un premio o castigo.', 'Nada: mira qué te salió.', 'El efecto se aplica solo en unos segundos.', 'Ninguno (salvo el 2 y el 5).', 'Se actualizan el tablero y el marcador.'] },
+      { t: 'Si te toca elegir', img: 'sorpresa-elige', mk: [[0, 'Toca a un compañero']], qa: [
+        'Con «¡Espíritu navideño!» eliges a quién darle 🍪.', 'Toca el nombre del compañero.', 'Aparece en la carta y en la barra de abajo.', 'Los nombres de los jugadores.', 'Si no eliges a tiempo, el azar elige por ti.'] } ] },
+    { id: 'tienda', ic: '🛍️', t: 'Tienda de Santa', d: 'Compra objetos con tus 🍪', steps: [
+      { t: '🛍️ Tienda de Santa', img: 'tienda', mk: [[1, '«✖ No comprar nada»']], list: ['❄️ Bola de Nieve · 4 🍪 · un rival retrocede 2', '🧊 Trampa de Hielo · 6 🍪 · un rival pierde su próximo turno', '📜 Orden de Simón · 3 🍪 · un rival hace un Simón dice difícil (15 s)', '💰 Saco del Grinch · 3 🍪 · le quitas 2 🍪 a un rival', '🧦 Calcetín Escudo · 3 🍪 · te protege de 1 ataque o de 1 casilla 🔄 / ⏸️', '🍭 Bastón de Caramelo · 3 🍪 · tu próxima tirada suma +3', '🛎️ Campana de Revancha · 4 🍪 · repites un reto que acabas de fallar'], qa: [
+        'Caíste en 🛍️ Tienda: puedes comprar objetos para ti o contra tus rivales.',
+        'Toca un objeto de la vitrina para comprarlo (si te alcanzan las 🍪).',
+        'Los objetos de ataque te piden elegir rival. Máx. 3 objetos guardados; 1 ataque por visita; cada rival recibe máx. 1 por ronda; los finalistas son inmunes; el 🧦 los bloquea.',
+        'Cada objeto de la vitrina · «✖ No comprar nada».',
+        'Se cierra la tienda y sigue el juego.'] } ] },
+    { id: 'casillas', ic: '🗺️', t: 'Casillas y movimientos', d: 'TelefériQo, retrocesos, Pierde turno, 🛡️, Meta', steps: [
+      { t: '🚀 TelefériQo (Turbo +3)', img: 'aviso-teleferico', mk: [], qa: [
+        'Casilla de premio: ¡avanzas 3 casillas!', 'Nada.', 'Sale un aviso para todos.', 'Ninguno (el anfitrión puede pasar el aviso).', 'Se juega la casilla a la que llegas.'] },
+      { t: '🔄 Casillas de retroceso', img: 'aviso-atras', mk: [], qa: [
+        'Atrás 2, 3 o 4: retrocedes esas casillas.', 'Nada (el 🧦 Calcetín Escudo te protege una vez).', 'Sale un aviso «🔄 ¡OH NO!».', 'Ninguno.', 'Se juega la casilla a la que llegas.'] },
+      { t: '🛡️ Protección', img: 'aviso-proteccion', mk: [], qa: [
+        'Si caes 3 veces seguidas en casillas de retroceso, estás protegido.', 'Nada.', 'Aviso «🛡️ ¡Protegido! No retrocedes esta vez».', 'Ninguno.', 'Te quedas donde estás.'] },
+      { t: '⏸️ Pierde turno', img: 'pierde-turno', mk: [[0, '«💸 Pagar 3 🍪»']], qa: [
+        'Pierdes tu próximo turno… salvo que pagues.', 'Decide si pagas 3 🍪 para librarte (tienes 12 s).', 'El botón aparece en tu barra de abajo.', '«💸 Pagar 3 🍪».', 'Si no pagas, tu próximo turno se salta solo (con aviso para todos).'] },
+      { t: '🏆 Meta: número exacto', img: 'aviso-exacto', mk: [], qa: [
+        'Al Polo Norte (casilla 30) solo se entra con el número EXACTO.', 'Tira el dado en tus turnos.', 'Si te pasas, verás «🎯 ¡Número exacto!» y te quedas donde estabas.', '«🎲 ¡Tirar mi dado!».',
+        'Al entrar llegas a la final: 1.º +6 🍪, 2.º +4 🍪, 3.º +2 🍪. Con 3 finalistas termina el juego.'] } ] },
+    { id: 'final', ic: '🏆', t: 'Final y podio', d: '¿Quién gana?', steps: [
+      { t: '🏆 El podio', img: 'podio', mk: [[0, 'El podio']], qa: [
+        'Termina la partida y se anuncia «EL ELFO FAVORITO DE SANTA ES…».',
+        'Disfrutar 🎉', 'Todos ven el podio a la vez.', 'Ninguno.',
+        'Primero cuentan los finalistas (en el orden en que llegaron) y luego quien tenga más galletas.'] },
+      { t: '¡A jugar!', end: true, tx: 'Ya conoces todas las cartas. Recuerda: el botón <b>«❓ Cómo jugar»</b> abre esta guía en cualquier momento, sin afectar la partida.' } ] }
   ];
-  function mount(root, o){
-    o = o || {}; let k = 0;
-    root.innerHTML = `<div class="tbox" role="dialog" aria-label="Cómo jugar"><div class="thead"><span class="tlogo">GMT NAVI-PARTY · CÓMO JUGAR</span><button type="button" class="tclose" data-t="close" title="Cerrar">✖</button></div><div class="tprog"><div class="tpf"></div></div><div class="tslide"></div><div class="tfoot"><button type="button" class="tnav" data-t="prev">◀ Anterior</button><div class="tdotsw"></div><button type="button" class="tnav main" data-t="next">Siguiente ▶</button></div></div>`;
-    const sl = root.querySelector('.tslide'), pf = root.querySelector('.tpf'), dw = root.querySelector('.tdotsw'), prev = root.querySelector('[data-t="prev"]'), next = root.querySelector('[data-t="next"]');
-    function show(n){
-      k = Math.max(0, Math.min(S.length - 1, n)); const s = S[k];
-      sl.innerHTML = `<div class="tin"><div class="tic">${s.ic}</div><div class="ttl">${s.t}</div><div class="ttx">${s.tx}</div><div class="tvis">${s.v}</div></div>`;
-      pf.style.width = ((k + 1) * 100 / S.length) + '%';
-      dw.innerHTML = S.map((x, j) => `<button type="button" class="tdot ${j === k ? 'on' : j < k ? 'done' : ''}" data-go="${j}" title="${j + 1}"></button>`).join('') + `<span class="tcount">${k + 1} / ${S.length}</span>`;
-      prev.disabled = k === 0; next.textContent = s.end ? '✔ Cerrar y jugar' : 'Siguiente ▶';
-      root.dataset.slide = k;
-    }
-    root.addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.go != null) return show(+b.dataset.go);
-      if (b.dataset.t === 'prev') return show(k - 1);
-      if (b.dataset.t === 'next') return S[k].end ? (o.onClose && o.onClose()) : show(k + 1);
-      if (b.dataset.t === 'close') return o.onClose && o.onClose();
-    });
-    if (root._tkey) document.removeEventListener('keydown', root._tkey);
-    root._tkey = (e) => { if (!root.offsetParent && getComputedStyle(root).position !== 'fixed') return; if (getComputedStyle(root).display === 'none') return; if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') show(k + 1); else if (e.key === 'ArrowLeft') show(k - 1); else if (e.key === 'Escape' && o.onClose) o.onClose(); };
-    document.addEventListener('keydown', root._tkey);
-    root.tabIndex = -1; show(0);
-    return { show, get slide(){ return k; }, count: S.length };
+  const FLAT = [{ index: true }]; SECS.forEach((s, si) => s.steps.forEach((st, k) => FLAT.push(Object.assign({ si, k }, st))));
+  const esc = (x) => String(x);
+  function figHTML(st){
+    if (!st.img) return '';
+    const m = (typeof TUTM !== 'undefined' && TUTM[st.img]) || [16, 9, []];
+    const marks = (st.mk || []).map((x, n) => { const r = typeof x[0] === 'number' ? m[2][x[0]] : x[0]; return r ? `<div class="tmk" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"><span class="tbn">${n + 1}</span></div>` : ''; }).join('');
+    return `<figure class="tfig"><div class="tshot" style="aspect-ratio:${m[0]}/${m[1]}"><img src="tut/${st.img}.webp" alt="${st.t}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><div class="tnoimg">🖼️ Imagen no disponible (abre el juego desde la carpeta que trae «tut/»)</div>${marks}</div><figcaption>📸 Captura real de la pantalla del jugador · contenido de ejemplo · 🔍 toca la imagen para ampliarla</figcaption></figure>`;
   }
-  return { mount, SLIDES: S };
+  function stepHTML(st){
+    if (st.index) return `<div class="tidx"><div class="tidxh"><div class="tic">📖</div><div><div class="ttl">Índice</div><div class="ttx">Toca una categoría para ir directo. Las cartas que se juegan igual están agrupadas.</div></div></div><div class="tgrid">${SECS.map((s, i) => `<button type="button" class="tcat" data-sec="${i}"><span class="tci">${s.ic}</span><span class="tct">${s.t}</span><span class="tcd">${s.d}</span><span class="tcn">${s.steps.length} paso${s.steps.length > 1 ? 's' : ''}</span></button>`).join('')}</div></div>`;
+    const sec = SECS[st.si];
+    let side = `<div class="tsec">${sec.ic} ${sec.t} · paso ${st.k + 1} de ${sec.steps.length}</div><h2 class="ttl">${st.t}</h2>`;
+    if (st.group) side += `<div class="tgrp">🧩 ${st.group}</div>`;
+    if (st.tx) side += `<div class="ttx">${st.tx}</div>`;
+    if (st.mk && st.mk.length) side += `<ol class="tlegend">${st.mk.map((x, n) => `<li><span class="tbn">${n + 1}</span>${x[1]}</li>`).join('')}</ol>`;
+    if (st.qa) side += `<dl class="tqa">${st.qa.map((a, n) => `<div class="tq${st.help && n === 2 ? ' warn' : ''}"><dt>${Q[n]}</dt><dd>${a}</dd></div>`).join('')}</dl>`;
+    if (st.list) side += `<ul class="tlist">${st.list.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    if (st.end) side += `<button type="button" class="tnav main tbig" data-t="close">🎄 ¡A jugar!</button>`;
+    return `<div class="tstep${st.img ? '' : ' noimg-step'}">${figHTML(st)}<div class="tside">${side}</div></div>`;
+  }
+  function mount(root, opts){
+    opts = opts || {}; let i = 0; const seen = new Set();
+    root.tabIndex = -1;
+    root.innerHTML = `<div class="tbox" role="dialog" aria-label="Cómo jugar"><div class="thead"><div class="tlogo">🎄 Cómo jugar</div><div class="thb"><button type="button" class="tidxb" data-t="index">☰ Índice</button><button type="button" class="tclose" data-t="close" aria-label="Cerrar">✕</button></div></div><div class="tprog"><div class="tpf"></div></div><div class="tmeta"></div><div class="tslide"></div><div class="tfoot"><button type="button" class="tnav" data-t="prev">◀ Atrás</button><div class="tdotsw"></div><button type="button" class="tnav main" data-t="next">Siguiente ▶</button></div></div>`;
+    const $ = (s) => root.querySelector(s);
+    function draw(){
+      const st = FLAT[i]; seen.add(st.si); const oz = root.querySelector('.tzoom'); if (oz) oz.remove();
+      $('.tpf').style.width = (i / (FLAT.length - 1) * 100) + '%';
+      $('.tmeta').innerHTML = st.index ? `Paso 1 de ${FLAT.length} · Índice` : `Paso ${i + 1} de ${FLAT.length} · <b>${SECS[st.si].ic} ${SECS[st.si].t}</b>`;
+      $('.tslide').innerHTML = `<div class="tin">${stepHTML(st)}</div>`; $('.tslide').scrollTop = 0;
+      const dots = st.index ? SECS.map((s, k) => `<button type="button" class="tdot tsd" data-go="${FLAT.findIndex(f => f.si === k)}" title="${s.t}">${s.ic}</button>`).join('') : SECS[st.si].steps.map((s, k) => { const g = FLAT.findIndex(f => f.si === st.si && f.k === k); return `<button type="button" class="tdot${g === i ? ' on' : g < i ? ' done' : ''}" data-go="${g}" title="${s.t}"></button>`; }).join('');
+      $('.tdotsw').innerHTML = dots;
+      $('[data-t=prev]').disabled = i === 0;
+      const nx = $('[data-t=next]'), last = i === FLAT.length - 1, endSec = !st.index && FLAT[i + 1] && FLAT[i + 1].si !== st.si;
+      nx.textContent = last ? '✅ Terminar' : st.index ? 'Empezar ▶' : endSec ? 'Siguiente sección ▶' : 'Siguiente ▶';
+      $('[data-t=index]').classList.toggle('on', !!st.index);
+    }
+    const go = (n) => { i = Math.max(0, Math.min(FLAT.length - 1, n)); draw(); };
+    const close = () => { root.onkeydown = null; if (opts.onClose) opts.onClose(); };
+    root.onclick = (e) => {
+      const zz = e.target.closest('.tzoom'); if (zz) { e.stopPropagation(); zz.remove(); return; }
+      const sh = e.target.closest('.tslide .tshot'); if (sh) { e.stopPropagation(); const z = document.createElement('div'); z.className = 'tzoom'; z.innerHTML = '<div class="tzh">🔍 Desliza para ver toda la imagen · toca para cerrar ✕</div>'; z.appendChild(sh.cloneNode(true)); $('.tbox').appendChild(z); return; }
+      const b = e.target.closest('[data-t],[data-go],[data-sec]'); if (!b) return; e.stopPropagation();
+      if (b.dataset.sec != null) return go(FLAT.findIndex(f => f.si === +b.dataset.sec));
+      if (b.dataset.go != null) return go(+b.dataset.go);
+      const t = b.dataset.t; if (t === 'prev') go(i - 1); else if (t === 'index') go(0); else if (t === 'close') close(); else if (t === 'next') { if (i === FLAT.length - 1) close(); else go(i + 1); }
+    };
+    root.onkeydown = (e) => { if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'Escape') { const z = root.querySelector('.tzoom'); if (z) z.remove(); else close(); } };
+    draw();
+    return { go, get step(){ return i; }, total: FLAT.length };
+  }
+  return { mount, SECS, FLAT, get SLIDES(){ return FLAT; } };
 })();
 
 /* ===== «❓ Cómo jugar» dentro de jugador.html: abre el mismo tutorial en una capa (no interrumpe la partida) ===== */

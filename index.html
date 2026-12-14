@@ -488,6 +488,9 @@ body.online.hassecret #myBar{top:auto;bottom:156px}
 .wza.ok{background:#dcfce7;border-color:#22c55e;color:#14532d}
 .wza.bad{background:#fee2e2;border-color:#f87171;color:#7f1d1d}
 .wzt{display:flex;justify-content:center;gap:24px;font:800 16px var(--txt);color:#64748b;flex-wrap:wrap}
+
+/* v14: animaciones en pausa si la pestaña está oculta */
+.pz *,.pz *::before,.pz *::after{animation-play-state:paused!important}
 /* ===== Tutorial «Cómo jugar» ===== */
 .tutroot{font-family:var(--txt);color:#1e1b4b;display:flex;align-items:center;justify-content:center}
 .tutroot *{box-sizing:border-box}
@@ -834,7 +837,7 @@ function load(){
     const rv = localStorage.getItem(VKEY); if (rv) { const v = JSON.parse(rv); if (v && typeof v === 'object') V = Object.assign(defView(), v); }
   } catch (e) { canSave = false; }
 }
-function save(){ if (!canSave) return; try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(VKEY, JSON.stringify(V)); } catch (e) { canSave = false; } }
+function save(){ if (!canSave) return; try { const a = JSON.stringify(S), b = JSON.stringify(V); if (a !== save._a) { localStorage.setItem(KEY, a); save._a = a; } if (b !== save._b) { localStorage.setItem(VKEY, b); save._b = b; } } catch (e) { canSave = false; } } // v14: solo escribe si cambió
 const active = () => S.players.slice(0, S.count);
 const cur = () => S.players[S.turn];
 
@@ -862,8 +865,9 @@ function applyAud(){
   if (!BUS) return; const t = AC.currentTime;
   BUS.music.gain.cancelScheduledValues(t); BUS.music.gain.setTargetAtTime(musicLevel(), t, .08);
   BUS.fx.gain.cancelScheduledValues(t); BUS.fx.gain.setTargetAtTime(AUD.sfx ? AUD.sv : 0, t, .03);
-  if (AUD.music) musicStart();
+  if (AUD.music) musicStart(); else musicStop();
 }
+function musicStop(){ if (!mus.on) return; mus.on = false; clearInterval(mus.timer); mus.timer = null; } // v14
 const audioOn = () => !!(AC && BUS && AC.state === 'running');
 function osc(f, t, d, type, vol, f2, bus){
   const o = AC.createOscillator(), g = AC.createGain();
@@ -1109,14 +1113,14 @@ function renderTokens(){
   wrap.querySelectorAll('.tok').forEach(el => { if (+el.dataset.i >= S.count) el.remove(); });
   if (stepped) sfx('step');
 }
-/* Solo pueden ganar los FINALISTAS (máx. 3, quienes llegan al Polo Norte); entre ellos gana quien tenga más 🍪.
-   Si nadie llegó al acabar las rondas: gana el más cercano a la meta y, si empatan, el de más galletas. */
+/* v14 · Clasificación: primero los FINALISTAS (quienes llegan al Polo Norte; entre ellos, más 🍪 y luego orden de llegada);
+   después todos los demás por galletas (desempate: casilla más avanzada, luego orden de turno). El podio son los 3 primeros. */
 const finIdx = (i) => (S.finishers || []).indexOf(i);
 function ranking(){
   return active().map((p, i) => ({ p, i, f: finIdx(i) })).sort((a, b) => {
     const af = a.f >= 0, bf = b.f >= 0; if (af !== bf) return af ? -1 : 1;
     if (af) return b.p.cookies - a.p.cookies || a.f - b.f;
-    return b.p.pos - a.p.pos || b.p.cookies - a.p.cookies || a.i - b.i;
+    return b.p.cookies - a.p.cookies || b.p.pos - a.p.pos || a.i - b.i; // v14: el resto, por galletas; desempate: casilla más avanzada y luego orden de turno
   });
 }
 function renderScore(){
@@ -1148,6 +1152,9 @@ function renderTop(){
 }
 function renderAll(){ renderTokens(); renderScore(); renderTop(); }
 function toast(msg, ms){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms || Math.min(7000, Math.max(3500, String(msg).length * 70))); }
+
+/* v14: con la pestaña oculta se pausan las animaciones CSS infinitas (pulsos, focos, flechas) */
+(function(){ const upd = () => document.documentElement.classList.toggle('pz', document.hidden); document.addEventListener('visibilitychange', upd); upd(); })();
 
 /* ---------- dado (CSS 3D, mismo en tablero 3D y en el de 2D) ----------
    La cara de reposo es exacta: las vueltas extra son múltiplos de 360 y el
@@ -1240,10 +1247,10 @@ function fillWinner(){
   const rk = ranking(), w = rk[0].p, fins = rk.filter(o => o.f >= 0);
   $('winName').textContent = `${w.emoji} ${w.name}`;
   const note = $('winNote');
-  if (note) note.textContent = fins.length ? `🏁 Gana el finalista con más galletas · ${fins.length} finalista${fins.length === 1 ? '' : 's'}` : '🏁 Nadie llegó al Polo Norte: gana quien quedó más cerca de la meta (luego, más galletas)';
-  const top = (fins.length ? fins : rk).slice(0, 3);
+  if (note) note.textContent = fins.length ? `🏁 Primero los finalistas (${fins.length}) · luego, quien tenga más galletas` : '🍪 Nadie llegó al Polo Norte: gana quien tiene más galletas (empate: el más avanzado)';
+  const top = rk.slice(0, 3);
   const order = [top[1], top[0], top[2]].filter(Boolean), hs = { 0: 250, 1: 205, 2: 180 };
-  $('podium').innerHTML = order.map(o => { const r = top.indexOf(o); return `<div class="pod" style="height:${hs[r]}px"><div class="pr">${['🥇','🥈','🥉'][r]}</div>${avHTML(o.p, 64, 36)}<div class="pn">${esc(o.p.name)}</div><div class="ps">${o.p.cookies} 🍪${o.f >= 0 ? ` · 🏁${o.f + 1}.º` : ` · casilla ${o.p.pos}`}</div></div>`; }).join('');
+  $('podium').innerHTML = order.map(o => { const r = top.indexOf(o); return `<div class="pod" style="height:${hs[r]}px"><div class="pr">${['🥇','🥈','🥉'][r]}</div>${avHTML(o.p, 64, 36)}<div class="pn">${esc(o.p.name)}</div><div class="ps">${o.p.cookies} 🍪${o.f >= 0 ? ` · 🏁${o.f + 1}.º` : ` · 📍${o.p.pos}`}</div></div>`; }).join('');
 }
 let confEnd = 0, confRun = false;
 function confetti(ms){
@@ -1264,7 +1271,16 @@ function snow(){
   const cv = $('snow'), ctx = cv.getContext('2d'); let F = [];
   function size(){ cv.width = innerWidth; cv.height = innerHeight; F = Array.from({length: IS_HOST ? 60 : 150}, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * 1.1, d: Math.random() * 6.28 })); }
   size(); addEventListener('resize', size);
-  (function f(){ ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = 'rgba(255,255,255,.85)'; F.forEach(p => { p.y += p.v; p.d += .01; p.x += Math.sin(p.d) * .4; if (p.y > cv.height + 5) { p.y = -5; p.x = Math.random() * cv.width; } ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill(); }); requestAnimationFrame(f); })();
+  // v14: misma nieve, pero a 30 cuadros/s (20 en el panel) y detenida si la pestaña no se ve: antes se redibujaba a 60/s y obligaba a recalcular los paneles con desenfoque
+  const FPS = IS_HOST ? 20 : 30; let last = 0;
+  // v14: con el tutorial a pantalla completa o una ventana modal encima, la nieve de fondo no se ve: se congela; con una carta encima va a 15/s
+  let cov = 0, covAt = 0;
+  (function f(now){ requestAnimationFrame(f); if (document.hidden) { last = 0; return; }
+    if (now - covAt > 300) { covAt = now; cov = document.querySelector('#tutLayer.on, .modal.on') ? 2 : document.querySelector('#cardLayer.on, #shopLayer.on') ? 1 : 0; }
+    if (cov === 2) { last = 0; return; }
+    if (last && now - last < 1000 / (cov ? 15 : FPS) - 2) return;
+    const k = last ? Math.min(3, (now - last) / 16.7) : 1; last = now;
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = 'rgba(255,255,255,.85)'; F.forEach(p => { p.y += p.v * k; p.d += .01 * k; p.x += Math.sin(p.d) * .4 * k; if (p.y > cv.height + 5) { p.y = -5; p.x = Math.random() * cv.width; } ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill(); }); })(0);
 }
 function fit(){ const s = Math.min(innerWidth / 1600, innerHeight / 900); $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
 
@@ -1281,13 +1297,14 @@ const Board3D = (() => {
   const tok = {}, tileMeshes = [], blinkMats = [], labelJobs = [];
   let live = [], snowPts, ring, arrow, wave, goalStar, goalLights;
   let lastMove = -1e9, followIdx = -1, camPos, camLook, wideUntil = 0, celebrateUntil = 0, splashGone = 0, lastTurn = -1;
-  let tier = 'alta', manual = false, builtTier = '', watched = false, fcount = 0, facc = 0;
+  let tier = 'baja', manual = false, builtTier = '', watched = false, fcount = 0, facc = 0;
+  let camBusy = true, why = {}, frames = 0, lastDraw = 0, cover = 0, coverAt = 0, drewCovered = false; // v14: render bajo demanda
   const bursts = [];
-  const QKEY = 'gmt-np-q3d';
+  const QKEY = 'gmt-np-q3d-v14'; // v14: clave nueva → las preferencias viejas (v12/v13) no impiden arrancar en Baja
   const PRE = {
     alta:  { dpr: 1.75, shadow: 1536, aa: true,  snow: 640, aniso: 4, fx: 26, aurora: true,  stars: 200, seg: 0 },
     media: { dpr: 1.25, shadow: 1024, aa: true,  snow: 320, aniso: 2, fx: 14, aurora: true,  stars: 90,  seg: 1 },
-    baja:  { dpr: 1,    shadow: 0,    aa: false, snow: 120, aniso: 1, fx: 0,  aurora: false, stars: 0,   seg: 2 }
+    baja:  { dpr: 1,    shadow: 0,    aa: false, snow: 90,  aniso: 1, fx: 0,  aurora: false, stars: 0,   seg: 2 }
   };
   let PSET = PRE.alta;
   const seg = (a, b, c) => [a, b, c][PSET.seg];
@@ -1857,7 +1874,7 @@ const Board3D = (() => {
       const t = tok[i], last = t.q.length ? t.q[t.q.length - 1] : (t.anim ? t.anim.to : t.tile);
       if (p.pos !== last) t.q.push(p.pos);
     });
-    Object.keys(tok).forEach(k => { if (+k >= S.count) { const ix = labelJobs.indexOf(tok[k].job); if (ix >= 0) labelJobs.splice(ix, 1); scene.remove(tok[k].g); scene.remove(tok[k].shadow); delete tok[k]; } });
+    Object.keys(tok).forEach(k => { if (+k >= S.count) { const ix = labelJobs.indexOf(tok[k].job); if (ix >= 0) labelJobs.splice(ix, 1); scene.remove(tok[k].g); scene.remove(tok[k].shadow); disposeObj(tok[k].g); disposeObj(tok[k].shadow); delete tok[k]; } }); // v14: libera geometrías/texturas de fichas quitadas
   }
   function burst(x, y, z, colors, count, speed, life, force){
     const n = force ? Math.min(count, 28) : Math.min(count, PSET.fx);
@@ -1953,6 +1970,7 @@ const Board3D = (() => {
     } else { wantLook = new THREE.Vector3(.15, .2, -.3); wantPos = new THREE.Vector3(0, 21.2, 16.6); }
     const kf = 1 - Math.exp(-dt * (mode === 'wide' ? 1.7 : 2.5));
     camPos.lerp(wantPos, kf); camLook.lerp(wantLook, kf); cam.position.copy(camPos); cam.lookAt(camLook);
+    camBusy = mode === 'wide' && !splash ? camPos.distanceToSquared(wantPos) > .004 : camPos.distanceToSquared(wantPos) > .004 || camLook.distanceToSquared(wantLook) > .002;
     if (!manual && !watched) { fcount++; facc += dt; if (fcount >= 90) { watched = true; const avg = facc / fcount; if (avg > .042 && tier !== 'baja') setTier(tier === 'alta' ? 'media' : 'baja', false); } }
   }
   function resize(){
@@ -1985,7 +2003,7 @@ const Board3D = (() => {
   function paintQ(){
     const bar = document.getElementById('q3d'); if (!bar) return;
     bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.q === tier));
-    const s = bar.querySelector('span'); if (s) s.textContent = manual ? 'Calidad' : 'Auto';
+    const s = bar.querySelector('span'); if (s) s.textContent = 'Calidad';
   }
   function mountQ(){
     if (document.getElementById('q3d')) { paintQ(); return; }
@@ -1993,7 +2011,7 @@ const Board3D = (() => {
     st.textContent = '#q3d{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;gap:4px;align-items:center;font:700 13px Nunito,sans-serif;color:#fff;background:rgba(8,12,40,.62);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 8px 4px 10px;pointer-events:auto}#q3d span{opacity:.9;letter-spacing:.3px}#q3d button{border:0;border-radius:999px;padding:3px 8px;font:700 12px Nunito,sans-serif;cursor:pointer;background:transparent;color:#fff}#q3d button.on{background:#facc15;color:#3a2200}';
     document.head.appendChild(st);
     const bar = document.createElement('div'); bar.id = 'q3d';
-    bar.innerHTML = '<span>Auto</span><button type="button" data-q="alta">Alta</button><button type="button" data-q="media">Media</button><button type="button" data-q="baja">Baja</button>';
+    bar.innerHTML = '<span>Calidad</span><button type="button" data-q="alta">Alta</button><button type="button" data-q="media">Media</button><button type="button" data-q="baja">Baja</button>';
     wrap.appendChild(bar);
     bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); setTier(b.dataset.q, true); });
     paintQ();
@@ -2022,7 +2040,7 @@ const Board3D = (() => {
       if (!window.THREE) return false;
       const rend = glRendererName(); if (rend === null) return false;
       let saved = ''; try { saved = localStorage.getItem(QKEY) || ''; } catch (e) {}
-      manual = !!PRE[saved]; tier = manual ? saved : pickTier(rend); PSET = PRE[tier];
+      manual = !!PRE[saved]; tier = manual ? saved : 'baja'; PSET = PRE[tier]; // v14: sin preferencia guardada arranca SIEMPRE en Baja
       wrap = $('boardWrap');
       R = new THREE.WebGLRenderer({ antialias: PSET.aa, alpha: false, powerPreference: PSET.aa ? 'high-performance' : 'low-power' });
       R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = PSET.shadow > 0; R.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -2032,13 +2050,28 @@ const Board3D = (() => {
       clock = performance.now();
       let lost = false;
       R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; R.domElement.style.display = 'none'; const q = document.getElementById('q3d'); if (q) q.style.display = 'none'; document.body.classList.remove('has3d'); console.warn('3D: se perdió el contexto WebGL, se usa el tablero 2D'); });
-      const loop = (now) => { if (lost) return; const dt = Math.min(.05, (now - clock) / 1000); clock = now; update(dt, now); R.render(scene, cam); requestAnimationFrame(loop); };
+      /* v14 · render bajo demanda: a ritmo completo solo mientras algo se mueve (fichas, cámara, chispas, celebración);
+         en reposo, lo decorativo (nieve, brillo, rebote) sigue pero a 30 cuadros/s (20 en Baja); con una carta encima, 8/s;
+         con el tutorial a pantalla completa o la pestaña oculta, nada. */
+      const IDLE = { alta: 30, media: 30, baja: 20 };
+      const coverState = () => { if (document.getElementById('splash')) return 2; const tl = document.getElementById('tutLayer'); if ((tl && tl.classList.contains('on')) || document.querySelector('.modal.on')) return 2; const cl = document.getElementById('cardLayer'), sl = document.getElementById('shopLayer'); return (cl && cl.classList.contains('on')) || (sl && sl.classList.contains('on')) ? 1 : 0; };
+      const moving = (now) => { const w = camBusy ? 'cam' : now < celebrateUntil ? 'meta' : now < wideUntil ? 'turno' : bursts.length ? 'chispas' : (wave && wave.visible) ? 'onda' : ''; if (w) { why[w] = (why[w] || 0) + 1; return true; } for (const k in tok) { const t = tok[k]; if (t.anim || t.q.length || t.landAt) { why.ficha = (why.ficha || 0) + 1; return true; } } return false; };
+      const loop = (now) => {
+        if (lost) return; requestAnimationFrame(loop);
+        if (document.hidden) { clock = now; return; }
+        if (now - coverAt > 250) { cover = coverState(); coverAt = now; }
+        if (cover === 2 && drewCovered) { clock = now; return; }
+        const busy = cover < 2 && moving(now), fps = busy ? 0 : cover === 1 ? 8 : IDLE[tier] || 30;
+        if (fps && now - lastDraw < 1000 / fps - 2) return;
+        const dt = Math.min(.05, (now - clock) / 1000); clock = now; lastDraw = now;
+        update(dt, now); R.render(scene, cam); frames++; drewCovered = cover === 2;
+      };
       requestAnimationFrame(loop);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => labelJobs.forEach(j => j()));
       return true;
     } catch (e) { try { if (R && R.domElement) R.domElement.remove(); } catch (x) {} R = null; scene = null; console.warn('3D no disponible, se usa el tablero 2D', e); return false; }
   }
-  return { init, sync, get ready(){ return !!scene; } };
+  return { init, sync, get ready(){ return !!scene; }, get tier(){ return tier; }, get stats(){ return R ? { frames, tier, why, geo: R.info.memory.geometries, tex: R.info.memory.textures, calls: R.info.render.calls } : null; } };
 })();
 
 /* ================= SALA EN LÍNEA (jugador) ================= */
@@ -2525,7 +2558,7 @@ const TUT = (() => {
       v: `<div class="tshop">${[['❄️', 'Bola de Nieve', 4, 'rival −2 casillas'], ['🧊', 'Trampa de Hielo', 6, 'rival pierde turno'], ['📜', 'Orden de Simón', 3, 'rival: Simón difícil'], ['💰', 'Saco del Grinch', 3, 'quita 2 🍪'], ['🧦', 'Calcetín Escudo', 3, 'te protege 1 vez'], ['🍭', 'Bastón', 3, '+3 a tu tirada'], ['🛎️', 'Campana', 4, 'repite un reto']].map(x => `<div class="tprod"><i>${x[0]}</i><b>${x[1]}</b><small>${x[3]}</small><em>${x[2]} 🍪</em></div>`).join('')}</div><div class="tnote2">1 ataque por visita · cada rival recibe máx. 1 ataque por ronda · los finalistas son inmunes</div>` },
     { ic: '⚖️', t: 'Premios y castigos', tx: 'Las galletas son tus puntos y tu dinero.',
       v: `<div class="tpm"><div class="tp"><b>Premios</b>${chip('✅', 'Reto superado +3 a +5 🍪', '#16a34a')}${chip('⚔️', 'Duelo ganado +5 🍪', '#16a34a')}${chip('🎁', 'Sorpresas y regalos', '#16a34a')}</div><div class="tp bad"><b>Castigos</b>${chip('❌', 'Fallar: retrocedes 1-3', '#dc2626')}${chip('🔄', 'Casillas Atrás 2-4', '#dc2626')}${chip('⏸️', 'Pierdes turno (o pagas 3 🍪)', '#dc2626')}</div></div><div class="tnote2">🧦 El Calcetín Escudo te salva de un ataque o casilla mala · la última ronda vale doble</div>` },
-    { ic: '🏆', t: '¿Quién gana?', tx: 'Los <b>3 primeros</b> en llegar al Polo Norte son finalistas (+6, +4, +2 🍪). Entre ellos, <b>gana quien tenga más galletas</b>.',
+    { ic: '🏆', t: '¿Quién gana?', tx: 'Los <b>3 primeros</b> en llegar al Polo Norte son finalistas (+6, +4, +2 🍪). Entre ellos, <b>gana quien tenga más galletas</b>. El podio se completa con quienes tengan <b>más galletas</b>, aunque no hayan llegado.',
       v: `<div class="tpod"><div class="tpd p2">🥈<span>Valeria</span><b>18 🍪</b></div><div class="tpd p1">🥇<span>Steven</span><b>21 🍪</b></div><div class="tpd p3">🥉<span>Andrés</span><b>15 🍪</b></div></div><div class="tnote2">Si se acaban las rondas, ganan los finalistas que haya; si nadie llegó, el más cercano a la meta.</div>` },
     { ic: '🎉', t: '¡Listo para jugar!', tx: 'Puedes volver a ver este tutorial cuando quieras con el botón <b>«❓ Cómo jugar»</b>.', v: `<div class="tend">🎅🦌🎄</div>`, end: true },
   ];

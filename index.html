@@ -761,6 +761,16 @@ const KIND_BUTTONS = [
   ["cultural", "🌎"], ["simon", "🔎"], ["duelo", "⚔️"], ["equipo", "👥"], ["sorpresa", "🎁"], ["tararea", "🎶"],
 ];
 
+/* ===== Conexión en línea: servidores ICE (STUN + TURN) =====
+   PeerJS, al recibir "config", REEMPLAZA su configuración por defecto (STUN de Google + TURN peerjs.com).
+   Verificado el 13 dic 2026: el TURN por defecto de PeerJS (eu-0/us-0.turn.peerjs.com) ya NO tiene registro DNS, y openrelay.metered.ca
+   apunta a 192.0.2.1 (cerrado; ahora exige API key). Hoy no hay un TURN gratuito, público y sin clave en 443/TLS que sea fiable.
+   Por eso: STUN redundante (Google + Twilio) y la lista NAVI_TURN queda lista para pegar UN servicio con clave propia
+   (p. ej. cuenta gratuita de Metered o Cloudflare Realtime). Formato: { urls: [...], username: '...', credential: '...' }
+   Ejemplo Metered: urls ['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'] */
+const NAVI_STUN = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:global.stun.twilio.com:3478'] }];
+const NAVI_TURN = [];
+const NAVI_PEER_OPTS = () => ({ debug: 1, config: { iceServers: NAVI_STUN.concat(NAVI_TURN), iceCandidatePoolSize: 4 } });
 const KEY = 'gmt-navi-party-2p-game-v1', VKEY = 'gmt-navi-party-2p-view-v1', FXKEY = 'gmt-navi-party-2p-fx', PINGKEY = 'gmt-navi-party-2p-ping', CHAN = 'gmt-navi-party-2p';
 const IS_HOST = document.body.classList.contains('host');
 const PCOL = ['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4','#e11d48','#a16207'];
@@ -2046,16 +2056,32 @@ function netJoin(code){
   code = normCode(code); if (!code || code.length < 6) { jMsg('Escribe el código, por ejemplo NAVI-4821', true); return; }
   if (!window.Peer) { jMsg('No se pudo cargar la conexión. Revisa tu internet y recarga.', true); return; }
   NETP.code = code; NETP.online = true; document.body.classList.add('online');
-  jMsg('Conectando con la sala ' + code + '…'); netPeer();
+  jMsg('Conectando con la sala ' + code + '…'); netSlowWatch(); netPeer();
+}
+/* si tarda más de 15 s en conectar: ayuda para redes que bloquean la conexión directa (sin mostrar nada del juego) */
+function netSlowWatch(){
+  clearTimeout(NETP.slowT); NETP.slowT = setTimeout(() => {
+    if (NETP.joined || (NETP.conn && NETP.conn.open) || NETP.notFound) return;
+    jMsg('Sigue conectando… Tu red puede estar bloqueando la conexión. Prueba: 1) abrir este enlace directo en Chrome o Edge (no dentro de WhatsApp, Teams o Zoom), 2) apagar la VPN, 3) usar los datos del celular en vez del wifi. Se sigue intentando solo.', true);
+    netSlowWatch2();
+  }, 15000);
+}
+/* si la negociación se queda colgada (ni abre ni falla), la reinicia cada 20 s */
+function netSlowWatch2(){
+  clearTimeout(NETP.stuckT); NETP.stuckT = setTimeout(() => {
+    if (NETP.conn && NETP.conn.open) return;
+    if (NETP.peer && !NETP.peer.destroyed && !NETP.peer.disconnected) { try { netConnect(); } catch (e) {} }
+    netSlowWatch2();
+  }, 20000);
 }
 function netPeer(){
   if (NETP.peer && !NETP.peer.destroyed) { if (NETP.peer.disconnected) { try { NETP.peer.reconnect(); } catch (e) {} } else netConnect(); return; }
-  const peer = new Peer({ debug: 1 }); NETP.peer = peer;
+  const peer = new Peer(NAVI_PEER_OPTS()); NETP.peer = peer;
   peer.on('open', () => netConnect());
   peer.on('disconnected', () => { NETP.status = 'reconnecting'; netChip(); setTimeout(() => { if (!peer.destroyed) { try { peer.reconnect(); } catch (e) {} } }, 1500); });
   peer.on('error', (err) => {
     const t = err && err.type;
-    if (t === 'peer-unavailable') { if (!NETP.joined) jMsg(`No encontramos la sala ${NETP.code}. Revisa el código o pide al anfitrión que la abra.`, true); NETP.status = 'reconnecting'; netChip(); return netRetry(3000); }
+    if (t === 'peer-unavailable') { NETP.notFound = true; if (!NETP.joined) jMsg(`No encontramos la sala ${NETP.code}. Revisa el código o pide al anfitrión que la abra.`, true); NETP.status = 'reconnecting'; netChip(); return netRetry(3000); }
     if (t === 'browser-incompatible') return jMsg('Tu navegador no soporta la conexión: usa Chrome o Edge.', true);
     NETP.status = 'reconnecting'; netChip();
     if (['network', 'server-error', 'socket-error', 'socket-closed', 'unavailable-id'].includes(t)) { try { peer.destroy(); } catch (e) {} NETP.peer = null; netRetry(3000); }
@@ -2065,7 +2091,7 @@ function netRetry(ms){ clearTimeout(NETP.retry); NETP.retry = setTimeout(netPeer
 function netConnect(){
   if (NETP.conn) { try { NETP.conn.close(); } catch (e) {} }
   const conn = NETP.peer.connect(PEER_PREFIX_P + NETP.code.replace(/[^A-Z0-9]/g, ''), { reliable: true, serialization: 'json' }); NETP.conn = conn;
-  conn.on('open', () => { if (NETP.conn !== conn) return; NETP.status = 'on'; NETP.lastData = Date.now(); conn.send({ type: 'hello', player: NETP.me, uid: NETP.meUid }); netChip(); if (!NETP.joined) jMsg('¡Conectado! ¿Quién eres?'); });
+  conn.on('open', () => { if (NETP.conn !== conn) return; clearTimeout(NETP.slowT); clearTimeout(NETP.stuckT); NETP.notFound = false; NETP.status = 'on'; NETP.lastData = Date.now(); conn.send({ type: 'hello', player: NETP.me, uid: NETP.meUid }); netChip(); if (!NETP.joined) jMsg('¡Conectado! ¿Quién eres?'); });
   conn.on('data', (d) => { if (NETP.conn !== conn) return; NETP.lastData = Date.now(); netOnData(d); });
   conn.on('close', () => { if (NETP.conn !== conn) return; NETP.status = 'reconnecting'; netChip(); netRetry(2000); });
   conn.on('error', () => { if (NETP.conn !== conn) return; NETP.status = 'reconnecting'; netChip(); netRetry(2500); });

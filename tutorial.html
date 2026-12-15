@@ -88,100 +88,62 @@ html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,#1e
 #tutBtn:hover{background:#1e293b}
 #splash .sTut{margin-top:14px;font:900 18px var(--txt);border:2px solid #ffd54a;background:rgba(10,12,40,.6);color:#ffe9a0;border-radius:999px;padding:10px 20px;cursor:pointer}
 #splash .sTut:hover{background:#1e293b}
+/* v18: pie móvil del índice sin recortar «Empezar ▶» */
+@media (max-width:560px){.tfoot{gap:6px;padding:9px 10px}.tnav{flex:none;white-space:nowrap}.tdot.tsd{font-size:15px;padding:1px}.tdotsw{gap:3px}}
 
 </style></head><body>
 <div id="tut" class="tutroot"></div>
 <div id="closed"><div style="font-size:80px">🎄</div><h1>¡A jugar!</h1><p>Abre <b>jugador.html</b>, escribe el código de sala y elige tu nombre. Dentro del juego tienes el botón «❓ Cómo jugar».</p><button id="again" type="button">❓ Volver a ver el tutorial</button></div>
 <script>
 /* v16: posiciones (en %) de los elementos reales en cada captura del tutorial (pwtest/v16/cap.js) */
-const TUTM = {"turno":[1275,270,[[48.7,75.87,23.7,18.59]]],"mc-cuenta":[1275,586,[null]],"mc-opciones":[1275,651,[[14.76,20.98,42.01,27.2],[14.76,55.81,13.55,11.45],[28.98,56.03,13.55,11.45],[43.21,56.03,13.55,11.45]]],"mc-elegida":[1275,651,[[14.34,28,42.85,6.09],[14.76,49.51,21.54,5.2]]],"mc-observa":[1275,610,[[14.76,52.86,42.01,5.67]]],"mc-ayudas":[1275,650,[[14.76,56.11,13.55,11.2],[14.76,21.01,42.01,5.98]]],"mc-amigo-elige":[1275,670,[[14.76,66.43,42.01,4.73]]],"mc-amigo-sugiere":[1275,656,[[14.76,55.51,42.01,12.95]]],"mc-correcta":[680,521,[[4.92,38.59,90.16,8.54]]],"rap-opciones":[1275,640,[[14.76,21.34,42.01,27.66],[14.76,56.98,13.55,11.65]]],"mc-incorrecta":[680,474,[[4.92,42.37,90.16,9.38],[6.24,31.71,87.53,9.1]]],"mimica":[1275,583,[[0.94,83.82,98.12,14.53]]],"mimica-observa":[1275,583,[[0.94,87.92,98.12,10.43]]],"mimica-reloj":[1275,561,[null]],"adivina":[1275,583,[[0.94,82.64,98.12,15.71]]],"tararea":[1275,583,[[0.94,87.63,98.12,10.72]]],"tararea-voto":[1275,550,[[52.83,88.07,13.78,4.66],[88.89,90.8,9.04,5.02]]],"equipo-secreto":[1275,597,[[57.13,90.08,7.67,6.43]]],"equipo-voto":[1275,550,[[65.43,88.07,7.67,6.98],[88.21,93.12,9.72,5.02]]],"voto-guardado":[1275,568,[[84.13,88.96,13.8,7.29]]],"interaccion":[1275,593,[[65.77,91.09,4.74,4.32]]],"interaccion-marcado":[1275,593,[null]],"interaccion-simple":[1275,550,[]],"absurdo":[1275,587,[]],"absurdo-observa":[1275,587,[]],"simon":[1275,644,[[14.76,48.12,42.01,20.98],[61.79,89.79,19.14,8]]],"simon-verifica":[1275,680,[null]],"duelo-elige":[1275,550,[null]],"duelo-teclado":[1275,640,[[15.32,36.74,33.24,6.08],[49.01,36.74,7.19,6.08]]],"duelo-categorias":[1275,679,[[15.49,43.61,32.09,6.05],[48.03,43.61,8,6.05]]],"duelo-calculo":[1275,686,[[45.19,24.87,10.73,6.83],[48.07,52.18,8.69,5.46]]],"duelo-emoji":[1275,720,[[38.98,24.84,16.94,5.6],[48.07,60.58,8.69,5.2]]],"duelo-verbal":[1275,603,[]],"duelo-simon":[1275,678,[[14.76,55.79,42.01,19.92],[61.89,90.34,18.92,7.51]]],"sorpresa":[1275,550,[]],"carta-elegir":[1275,580,[[23.56,38.43,7.83,6.46]]],"tienda":[1275,655,[null,[65.08,90.48,22.77,6.84]]],"pierde-turno":[1275,554,[[69.2,88.36,19.19,8.84]]],"aviso-teleferico":[712,179,[[1.69,6.69,96.63,86.62]]],"aviso-atras":[712,208,[[1.69,5.77,96.63,88.47]]],"aviso-proteccion":[712,208,[[1.69,5.77,96.63,88.47]]],"aviso-exacto":[712,179,[[1.69,6.69,96.63,86.62]]],"podio":[1280,720,[[22.64,56.08,54.73,34.72]]],"sorpresa-elige":[1275,600,[[23.56,43.94,7.83,6.24]]]};
-/* ===== Tutorial «Cómo jugar» v16: guía visual por categorías con capturas reales (datos de EJEMPLO) =====
+const TUTM = {"turno":[1275,270,[[48.7,75.87,23.7,18.59]]],"mc-cuenta":[1275,586,[null]],"mc-opciones":[1275,651,[[14.76,20.98,42.01,27.2],[14.76,55.81,13.55,11.45],[28.98,56.03,13.55,11.45],[43.21,56.03,13.55,11.45]]],"mc-elegida":[1275,651,[[14.34,28,42.85,6.09],[14.76,49.51,21.54,5.2]]],"mc-observa":[1275,610,[[14.76,52.86,42.01,5.67]]],"mc-ayudas":[1275,650,[[14.76,56.11,13.55,11.2],[14.76,21.01,42.01,5.98]]],"mc-amigo-elige":[1275,670,[[14.76,66.43,42.01,4.73]]],"mc-amigo-sugiere":[1275,656,[[14.76,55.51,42.01,12.95]]],"mc-correcta":[680,521,[[4.92,38.59,90.16,8.54]]],"rap-opciones":[1275,640,[[14.76,21.34,42.01,27.66],[14.76,56.98,13.55,11.65]]],"mc-incorrecta":[680,474,[[4.92,42.37,90.16,9.38],[6.24,31.71,87.53,9.1]]],"mimica":[1275,583,[[0.94,83.82,98.12,14.53]]],"mimica-observa":[1275,583,[[0.94,87.92,98.12,10.43]]],"mimica-reloj":[1275,561,[null]],"adivina":[1275,583,[[0.94,82.64,98.12,15.71]]],"tararea":[1275,583,[[0.94,87.63,98.12,10.72]]],"tararea-voto":[1275,550,[[52.83,88.07,13.78,4.66],[88.89,90.8,9.04,5.02]]],"equipo-secreto":[1275,597,[[57.13,90.08,7.67,6.43]]],"equipo-voto":[1275,550,[[65.43,88.07,7.67,6.98],[88.21,93.12,9.72,5.02]]],"voto-guardado":[1275,568,[[84.13,88.96,13.8,7.29]]],"interaccion":[1275,593,[[65.77,91.09,4.74,4.32]]],"interaccion-marcado":[1275,593,[null]],"interaccion-simple":[1275,550,[]],"absurdo":[1275,587,[]],"absurdo-observa":[1275,587,[]],"simon":[1275,644,[[14.76,48.12,42.01,20.98],[61.79,89.79,19.14,8]]],"simon-verifica":[1275,680,[null]],"duelo-elige":[1275,550,[null]],"duelo-teclado":[1275,640,[[15.32,36.74,33.24,6.08],[49.01,36.74,7.19,6.08]]],"duelo-categorias":[1275,679,[[15.49,43.61,32.09,6.05],[48.03,43.61,8,6.05]]],"duelo-calculo":[1275,686,[[45.19,24.87,10.73,6.83],[48.07,52.18,8.69,5.46]]],"duelo-emoji":[1275,720,[[38.98,24.84,16.94,5.6],[48.07,60.58,8.69,5.2]]],"duelo-verbal":[1275,603,[]],"duelo-simon":[1275,678,[[14.76,55.79,42.01,19.92],[61.89,90.34,18.92,7.51]]],"sorpresa":[1275,555,[]],"carta-elegir":[1275,580,[[23.56,38.43,7.83,6.46]]],"tienda":[1275,655,[null,[65.08,90.48,22.77,6.84]]],"pierde-turno":[1275,554,[[69.2,88.36,19.19,8.84]]],"aviso-teleferico":[712,179,[[1.69,6.69,96.63,86.62]]],"aviso-atras":[712,208,[[1.69,5.77,96.63,88.47]]],"aviso-proteccion":[712,208,[[1.69,5.77,96.63,88.47]]],"aviso-exacto":[712,179,[[1.69,6.69,96.63,86.62]]],"podio":[1280,720,[[22.64,56.08,54.73,34.72]]],"sorpresa-elige":[1275,611,[[23.56,46.85,7.83,6.12]]],"sorpresa-dados":[1275,556,[[20.51,22.77,30.49,22.54],[65.09,88.39,27.4,8.82]]],"especial":[1275,555,[]]};
+/* ===== Tutorial «Cómo jugar» v18: guía visual simplificada por categorías con capturas reales (datos de EJEMPLO) =====
    API: TUT.mount(root, { onClose })  ·  imágenes en tut/*.webp  ·  posiciones de los recuadros en TUTM (tut-marks.js) */
 const TUT = (function(){
   const Q = ['❓ ¿Qué significa?', '👉 ¿Qué debes hacer?', '🖐️ ¿Cómo interactúas?', '🔘 Botones', '⏭️ ¿Qué pasa después?'];
   const SECS = [
-    { id: 'inicio', ic: '🎄', t: 'Bienvenida', d: 'Cómo funciona una partida', steps: [
-      { t: '¡Bienvenido a la carrera al Polo Norte!', intro: true, tx: 'Es un juego de tablero navideño de 30 casillas. Por turnos tiras el dado, avanzas y cumples la carta de la casilla. Ganas 🍪 galletas, compras en la Tienda de Santa y buscas llegar a la 🏆 META. En esta guía verás <b>cada tipo de carta con capturas reales de tu pantalla</b> (con contenido de ejemplo).', list: ['Usa <b>Siguiente ▶</b> y <b>◀ Atrás</b>, o las flechas del teclado.', 'Toca <b>☰ Índice</b> para saltar a cualquier categoría.', 'Ciérralo con <b>✕</b> y vuelve a abrirlo cuando quieras con <b>«❓ Cómo jugar»</b> (arriba a la izquierda del tablero). Abrirlo no pausa ni cambia la partida.'] },
-      { t: 'Tu turno y el dado', img: 'turno', mk: [[0, 'Tu botón para tirar el dado']], qa: [
-        'La barra de abajo te avisa: «🎄 ¡Es tu turno…!». Si no es tu turno verás «👀 Turno de… · tú observas».',
-        'Toca «🎲 ¡Tirar mi dado!».',
-        'El dado gira en pantalla y tu ficha avanza sola por el tablero.',
-        '«🎲 ¡Tirar mi dado!» (solo aparece en tu turno).',
-        'Caes en una casilla y su carta aparece en la pantalla de todos.'] } ] },
+    { id: 'final', ic: '🏆', t: '¿Quién gana?', d: 'El podio y cómo se ordena', steps: [
+      { t: '🏆 El podio', img: 'podio', mk: [[0, 'El podio']], qa: [
+        'Al terminar la partida se anuncia «EL ELFO FAVORITO DE SANTA ES…» y se muestran los 3 primeros lugares.',
+        'Llegar a la 🏆 META (casilla 30, con el número exacto del dado) y juntar 🍪.',
+        'Nada: el podio aparece solo.',
+        'Ninguno.',
+        'Primero van los finalistas, en el orden en que llegaron (1.º +6 🍪 · 2.º +4 🍪 · 3.º +2 🍪); después, quien tenga más 🍪. Con 3 finalistas termina el juego.'] } ] },
     { id: 'preg', ic: '❓', t: 'Preguntas', d: '⚡ Rápido y 🌎 Cultural', steps: [
-      { t: 'Preguntas: ⚡ Rápido y 🌎 Cultural', img: 'mc-cuenta', group: 'Funcionan igual: 4 opciones (A, B, C, D) y solo responde quien tiene el turno. Cambian el tiempo y el castigo: <b>⚡ Rápido</b> 15 s · <b>🌎 Cultural</b> 30 s. En las dos: acertar <b>+3 🍪</b>; si fallas retrocedes según la dificultad de la tarjeta (Fácil 1, Media 2, Difícil 3 casillas).', qa: [
-        'Una pregunta de cultura (Ecuador, Perú, Colombia, Venezuela y El Salvador).',
-        'Lee la pregunta mientras corre la cuenta «¡Prepárate! Las opciones aparecen en…».',
-        'Aún no puedes tocar nada: espera a que aparezcan las opciones.',
-        'Ninguno todavía.',
-        'Aparecen las 4 opciones y arranca el reloj.'] },
-      { t: 'Elige una opción', img: 'mc-opciones', mk: [[0, 'Las 4 opciones: toca una'], [1, 'Botones de ayuda (ver sección 🆘)']], qa: [
-        'Es tu momento de responder.',
-        'Toca la opción que crees correcta.',
-        'Toca directamente sobre A, B, C o D en tu pantalla.',
-        'Las opciones y el botón «👆 Toca una opción», que se activa al elegir.',
-        'La opción queda marcada y aparece el botón para confirmar.'] },
       { t: 'Confirma tu respuesta', img: 'mc-elegida', mk: [[0, 'Tu elección: «✔ tu elección»'], [1, 'Botón «✅ Confirmar respuesta»']], qa: [
         'Tu respuesta aún NO se envió: solo está elegida.',
         'Revisa y pulsa «✅ Confirmar respuesta B» (la letra es la que elegiste).',
         'Puedes cambiar de opción hasta confirmar. Si se acaba el tiempo, vale tu última selección.',
         '«✅ Confirmar respuesta …».',
-        'Se revela si acertaste.'] },
-      { t: 'Acierto ✅', img: 'mc-correcta', mk: [[0, 'Respuesta correcta en verde ✅']], qa: [
-        'Acertaste.', 'Nada: el juego lo aplica solo.', 'Verás «✔ ¡Lo logró!» y tu premio.', 'Ninguno.',
-        'Ganas +3 🍪 (y si un amigo te ayudó, él gana +1 🍪). Pasa el turno.'] },
-      { t: 'Fallo ❌', img: 'mc-incorrecta', mk: [[0, 'Esta era la correcta'], [1, 'Tu respuesta ❌']], qa: [
-        'No acertaste.', 'Nada: mira cuál era la correcta.', 'Verás «¡Casi! 👏», tu opción con ❌ y la correcta con ✅.', 'Ninguno.',
-        'Retrocedes 1, 2 o 3 casillas según la dificultad (Fácil, Media, Difícil). Pasa el turno.'] },
-      { t: 'Cuando responde otro', img: 'mc-observa', mk: [[0, 'Ves que el otro ya marcó una opción']], qa: [
-        'Es el turno de otro jugador: solo él puede responder.', 'Mira y apoya 😄', 'Tu pantalla muestra «👀 Responde … · ✋ ya marcó una opción…».',
-        'Ninguno (salvo que te llame como 📞 Amigo).', 'Verás el resultado al mismo tiempo que él.'] } ] },
+        'Se revela si acertaste: acertar +3 🍪; fallar te hace retroceder 1, 2 o 3 casillas según la dificultad.'] } ] },
     { id: 'ayudas', ic: '🆘', t: 'Botones de ayuda', d: '💡 Pista · ✂️ 50/50 · 📞 Amigo', steps: [
-      { t: 'Los 3 botones de ayuda', img: 'mc-opciones', mk: [[1, '💡 Pista'], [2, '✂️ 50/50'], [3, '📞 Amigo']], help: true, qa: [
+      { t: 'Los 3 botones de ayuda', img: 'mc-opciones', mk: [[1, '💡 Pista (1 🍪): te da una pista escrita'], [2, '✂️ 50/50 (2 🍪): tacha 2 opciones incorrectas'], [3, '📞 Amigo (2 🍪): un compañero te sugiere una letra · +15 s']], help: true, qa: [
         'Ayudas para las preguntas ⚡ Rápido y 🌎 Cultural.',
         'Úsalas si dudas, ANTES de confirmar tu respuesta.',
-        'Tócalas en la tarjeta. Solo las ve y las usa <b>el jugador que tiene el turno</b>; los demás no las ven.',
+        'Tócalas en la tarjeta. Solo las usa quien tiene el turno.',
         '💡 Pista · ✂️ 50/50 · 📞 Amigo. Cada una se usa <b>una vez por pregunta</b>.',
-        'El botón usado se queda iluminado mostrando lo que obtuviste.'] },
-      { t: 'Pista y 50/50 usados', img: 'mc-ayudas', mk: [[0, 'La ayuda usada muestra su resultado'], [1, 'Opción quitada ✂️ (tachada)']], qa: [
-        '💡 Pista: aparece una pista escrita. ✂️ 50/50: se tachan 2 opciones incorrectas.',
-        'Úsalas y después elige y confirma como siempre.',
-        'Las opciones tachadas ya no se pueden tocar.',
-        '💡 Pista cuesta 1 🍪 (gratis si tienes 0 🍪). ✂️ 50/50 cuesta 2 🍪 («Necesitas 2 🍪» si no te alcanza).',
-        'Todos ven en su pantalla que usaste la ayuda.'] },
-      { t: '📞 Amigo: elige a quién llamar', img: 'mc-amigo-elige', mk: [[0, 'Toca al compañero que quieres llamar']], qa: [
-        'Pides ayuda a un compañero.', 'Toca «📞 Amigo» y luego el nombre del compañero.', 'Aparece la lista de jugadores debajo de las ayudas.',
-        '📞 Amigo: cuesta 2 🍪 y suma +15 s al reloj.', 'Tu amigo recibe la pregunta en su pantalla.'] },
-      { t: '📞 Amigo: lo que ve tu compañero', img: 'mc-amigo-sugiere', mk: [[0, 'El amigo toca la letra que sugiere']], qa: [
-        'Esta es la pantalla del amigo que llamaste.', 'Si te llaman: toca la letra que le sugieres.', 'Aparece «📞 ¡… te llamó! ¿Qué opción le sugieres?».',
-        'Las letras A, B, C, D (sin las quitadas por el 50/50).', 'Quien tiene el turno ve «Te sugiere la …», pero decide él. Si acierta, el amigo gana +1 🍪.'] } ] },
+        'El botón usado se ilumina con lo que obtuviste. Con 📞 Amigo eliges a un compañero, él te sugiere una letra y tú decides.'] } ] },
     { id: 'mimica', ic: '🎭', t: 'Mímica y Adivina', d: 'La palabra secreta sale ABAJO, solo para ti', steps: [
       { t: '🎭 Mímica', img: 'mimica', mk: [[0, '🤫 SOLO TÚ VES ESTO: lo que debes actuar']], group: '🎭 Mímica y 🧠 Adivina funcionan igual: tú ves algo secreto en la parte de ABAJO de tu pantalla y los demás adivinan. Solo cambia cómo lo das a entender.', qa: [
         'Actúas algo SIN HABLAR y los demás adivinan qué es.',
         'Lee abajo, en la franja «🤫 SOLO TÚ VES ESTO», lo que te tocó (y su categoría).',
         'Cuando arranque el reloj (sale solo, en unos segundos) tienes 60 s: sin hablar y sin sonidos.',
-        'Ninguno: actúas frente a la cámara. Los demás gritan o escriben en el chat.',
+        'Ninguno: actúas frente a la cámara.',
         'El anfitrión marca si lo adivinaron: tú +3 🍪 y quien adivinó +1 🍪.'] },
       { t: '🧠 Adivina', img: 'adivina', mk: [[0, 'Tu palabra y las palabras prohibidas 🚫']], qa: [
         'Describes una palabra secreta SIN decirla y los demás la adivinan.',
         'Lee abajo «🧠 Tu palabra» y «🚫 No digas».',
         'Tienes 60 s para describirla sin decir la palabra ni las prohibidas.',
         'Ninguno: hablas por la videollamada.',
-        'El primero que acierte gana: tú +3 🍪 y quien adivinó +1 🍪.'] },
-      { t: 'Lo que ven los demás', img: 'mimica-observa', mk: [], qa: [
-        'Los demás ven la misma tarjeta, pero NUNCA la palabra secreta.',
-        'Mira la cámara y adivina.',
-        'Grita tu respuesta o escríbela en el chat.',
-        'Ninguno.',
-        'Si adivinas, ganas +1 🍪.'] } ] },
+        'El primero que acierte gana: tú +3 🍪 y quien adivinó +1 🍪.'] } ] },
     { id: 'tararea', ic: '🎶', t: 'Tararea el villancico', d: 'Tararea sin letra · votación', steps: [
       { t: '🎶 Tararea el villancico', img: 'tararea', mk: [[0, 'Tu villancico secreto (abajo)']], qa: [
         'Tarareas un villancico SIN letra y el equipo adivina cuál es.',
         'Lee abajo tu villancico secreto (nadie más lo ve).',
         'Cuando arranque el reloj, tararéalo 20 s: solo «na-na-na» o «mmm».',
         'Ninguno: tarareas por la videollamada.',
-        'Los demás votan en su pantalla cuál es (15 s).'] },
-      { t: 'Votan los demás', img: 'tararea-voto', mk: [[0, 'Toca una opción para votar'], [1, 'Voto anónimo']], qa: [
+        'Se abre una votación (15 s) para adivinar cuál es.'] },
+      { t: '🗳️ Vota el villancico', img: 'tararea-voto', mk: [[0, 'Toca una opción para votar'], [1, 'Voto anónimo']], qa: [
         'Votación para adivinar el villancico.',
         'Toca el villancico que crees que es.',
         'Tu voto es anónimo: nadie sabe qué votaste.',
@@ -193,23 +155,21 @@ const TUT = (function(){
         'Si es tu turno: elige en secreto a quién crees que elegirá el equipo.',
         'Toca un nombre en la barra de abajo («🤫 Elige EN SECRETO (nadie más lo ve, ni el anfitrión)»).',
         'Los botones con el nombre de cada jugador.',
-        'Los demás votan (20 s) y se revela si coincides.'] },
+        'Se abre la votación anónima (20 s) y se revela si coincides.'] },
       { t: 'Votación anónima', img: 'equipo-voto', mk: [[0, 'Toca un nombre para votar'], [1, 'Anónimo']], qa: [
         'Votas quién encaja mejor con la pregunta.', 'Toca un nombre antes de que acabe el tiempo.', 'Vota desde la tarjeta o la barra de abajo. Se ve «0/3 han votado · anónimo».',
         'Los nombres de los jugadores.', 'Al cerrar la votación solo se ven los totales: el más votado +1 🍪; si quien tenía el turno coincide con el equipo, +3 🍪.'] },
-      { t: 'Voto guardado', img: 'voto-guardado', mk: [[0, 'Tu voto quedó guardado']], qa: [
-        'Tu voto ya cuenta.', 'Espera el resultado.', 'Nadie ve qué votaste: solo el número de votos.', 'Ninguno.', 'Se muestra el resultado a todos.'] },
       { t: '🤝 Dos verdades y un cuento', img: 'interaccion', mk: [[0, 'Marca cuál dato será el inventado']], qa: [
         'Cuentas 3 datos de tus Navidades: 2 verdad y 1 inventado.',
         'Marca EN SECRETO cuál será el inventado (1, 2 o 3).',
         'Toca el número en tu pantalla; luego cuenta los 3 datos en voz alta (30 s).',
         'Los botones 1, 2, 3.',
-        'Los demás votan cuál es el inventado (anónimo, 20 s). Si NO lo descubren: +3 🍪.'] } ] },
+        'Se vota cuál es el inventado (anónimo, 20 s). Si NO lo descubren: +3 🍪.'] } ] },
     { id: 'libres', ic: '😂', t: 'Retos libres', d: '😂 Reto absurdo · 🤝 Interacción', steps: [
       { t: '😂 Reto absurdo y 🤝 Interacción', img: 'absurdo', mk: [], group: 'Estas cartas las saca el anfitrión con sus botones (no tienen casilla propia). Funcionan igual: haces el reto y el anfitrión marca si lo lograste.', qa: [
         'Un reto loco o para conocernos mejor. ¡No hay forma de hacerlo mal!',
         'Haz el reto en cámara o con la voz.',
-        'El reloj arranca solo; los demás reaccionan con 👍 o 😂 en el chat.',
+        'El reloj arranca solo.',
         'Ninguno.',
         'Si lo haces: +3 🍪.'] } ] },
     { id: 'simon', ic: '🔎', t: 'Simón dice', d: 'Muéstralo a la cámara · «🙋 ¡Lo tengo!»', steps: [
@@ -254,38 +214,17 @@ const TUT = (function(){
       { t: '🗣️ Duelos cara a cara', img: 'duelo-verbal', mk: [], group: 'Piedra, papel o tijera · Palabra encadenada de comida · Mi abuela fue a Belén y trajo… : se juegan en voz alta.', qa: [
         'Compiten hablando, por turnos, en la videollamada.', 'Sigue las reglas de la tarjeta (por ejemplo: decir una comida que empiece con la última letra).',
         'Todo es en voz alta; el reloj arranca solo.', 'Ninguno.', 'El anfitrión marca quién ganó.'] } ] },
-    { id: 'sorpresa', ic: '🎁', t: 'Sorpresa', d: 'Dado de la suerte', steps: [
-      { t: '🎁 Sorpresa: dado de la suerte', img: 'sorpresa', mk: [], list: ['1 · ¡Bolsa de galletas! +5 🍪', '2 · ¡Objeto gratis! Se abre la Tienda y eliges 1 objeto sin pagar', '3 · ¡Viento de trineo! Avanzas 2 casillas', '4 · ¡El Grinch pasó por aquí! Pierdes 2 🍪 (el 🧦 Calcetín Escudo te salva)', '5 · ¡Espíritu navideño! Eliges a un compañero y los dos ganan 2 🍪', '6 · ¡Aguinaldo para todos! Todos ganan 2 🍪'], qa: [
-        'Se tira un dado de la suerte y sale un premio o castigo.', 'Nada: mira qué te salió.', 'El efecto se aplica solo en unos segundos.', 'Ninguno (salvo el 2 y el 5).', 'Se actualizan el tablero y el marcador.'] },
-      { t: 'Si te toca elegir', img: 'sorpresa-elige', mk: [[0, 'Toca a un compañero']], qa: [
-        'Con «¡Espíritu navideño!» eliges a quién darle 🍪.', 'Toca el nombre del compañero.', 'Aparece en la carta y en la barra de abajo.', 'Los nombres de los jugadores.', 'Si no eliges a tiempo, el azar elige por ti.'] } ] },
     { id: 'tienda', ic: '🛍️', t: 'Tienda de Santa', d: 'Compra objetos con tus 🍪', steps: [
       { t: '🛍️ Tienda de Santa', img: 'tienda', mk: [[1, '«✖ No comprar nada»']], list: ['❄️ Bola de Nieve · 4 🍪 · un rival retrocede 2', '🧊 Trampa de Hielo · 6 🍪 · un rival pierde su próximo turno', '📜 Orden de Simón · 3 🍪 · un rival hace un Simón dice difícil (15 s)', '💰 Saco del Grinch · 3 🍪 · le quitas 2 🍪 a un rival', '🧦 Calcetín Escudo · 3 🍪 · te protege de 1 ataque o de 1 casilla 🔄 / ⏸️', '🍭 Bastón de Caramelo · 3 🍪 · tu próxima tirada suma +3', '🛎️ Campana de Revancha · 4 🍪 · repites un reto que acabas de fallar'], qa: [
         'Caíste en 🛍️ Tienda: puedes comprar objetos para ti o contra tus rivales.',
         'Toca un objeto de la vitrina para comprarlo (si te alcanzan las 🍪).',
         'Los objetos de ataque te piden elegir rival. Máx. 3 objetos guardados; 1 ataque por visita; cada rival recibe máx. 1 por ronda; los finalistas son inmunes; el 🧦 los bloquea.',
         'Cada objeto de la vitrina · «✖ No comprar nada».',
-        'Se cierra la tienda y sigue el juego.'] } ] },
-    { id: 'casillas', ic: '🗺️', t: 'Casillas y movimientos', d: 'TelefériQo, retrocesos, Pierde turno, 🛡️, Meta', steps: [
-      { t: '🚀 TelefériQo (Turbo +3)', img: 'aviso-teleferico', mk: [], qa: [
-        'Casilla de premio: ¡avanzas 3 casillas!', 'Nada.', 'Sale un aviso para todos.', 'Ninguno (el anfitrión puede pasar el aviso).', 'Se juega la casilla a la que llegas.'] },
-      { t: '🔄 Casillas de retroceso', img: 'aviso-atras', mk: [], qa: [
-        'Atrás 2, 3 o 4: retrocedes esas casillas.', 'Nada (el 🧦 Calcetín Escudo te protege una vez).', 'Sale un aviso «🔄 ¡OH NO!».', 'Ninguno.', 'Se juega la casilla a la que llegas.'] },
-      { t: '🛡️ Protección', img: 'aviso-proteccion', mk: [], qa: [
-        'Si caes 3 veces seguidas en casillas de retroceso, estás protegido.', 'Nada.', 'Aviso «🛡️ ¡Protegido! No retrocedes esta vez».', 'Ninguno.', 'Te quedas donde estás.'] },
-      { t: '⏸️ Pierde turno', img: 'pierde-turno', mk: [[0, '«💸 Pagar 3 🍪»']], qa: [
-        'Pierdes tu próximo turno… salvo que pagues.', 'Decide si pagas 3 🍪 para librarte (tienes 12 s).', 'El botón aparece en tu barra de abajo.', '«💸 Pagar 3 🍪».', 'Si no pagas, tu próximo turno se salta solo (con aviso para todos).'] },
-      { t: '🏆 Meta: número exacto', img: 'aviso-exacto', mk: [], qa: [
-        'Al Polo Norte (casilla 30) solo se entra con el número EXACTO.', 'Tira el dado en tus turnos.', 'Si te pasas, verás «🎯 ¡Número exacto!» y te quedas donde estabas.', '«🎲 ¡Tirar mi dado!».',
-        'Al entrar llegas a la final: 1.º +6 🍪, 2.º +4 🍪, 3.º +2 🍪. Con 3 finalistas termina el juego.'] } ] },
-    { id: 'final', ic: '🏆', t: 'Final y podio', d: '¿Quién gana?', steps: [
-      { t: '🏆 El podio', img: 'podio', mk: [[0, 'El podio']], qa: [
-        'Termina la partida y se anuncia «EL ELFO FAVORITO DE SANTA ES…».',
-        'Disfrutar 🎉', 'Todos ven el podio a la vez.', 'Ninguno.',
-        'Primero cuentan los finalistas (en el orden en que llegaron) y luego quien tenga más galletas.'] },
-      { t: '¡A jugar!', end: true, tx: 'Ya conoces todas las cartas. Recuerda: el botón <b>«❓ Cómo jugar»</b> abre esta guía en cualquier momento, sin afectar la partida.' } ] }
+        'Se cierra la tienda y sigue el juego.'] } ] }
+
   ];
-  const FLAT = [{ index: true }]; SECS.forEach((s, si) => s.steps.forEach((st, k) => FLAT.push(Object.assign({ si, k }, st))));
+  const CIERRE = { t: '¡A jugar!', end: true, tx: 'Ya conoces las cartas. El botón <b>«❓ Cómo jugar»</b> abre esta guía cuando quieras, sin afectar la partida.' };
+  const FLAT = [{ index: true }]; SECS.forEach((s, si) => s.steps.forEach((st, k) => FLAT.push(Object.assign({ si, k }, st)))); FLAT.push(Object.assign({ si: -1, k: 0 }, CIERRE));
   const esc = (x) => String(x);
   function figHTML(st){
     if (!st.img) return '';
@@ -294,9 +233,9 @@ const TUT = (function(){
     return `<figure class="tfig"><div class="tshot" style="aspect-ratio:${m[0]}/${m[1]}"><img src="tut/${st.img}.webp" alt="${st.t}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><div class="tnoimg">🖼️ Imagen no disponible (abre el juego desde la carpeta que trae «tut/»)</div>${marks}</div><figcaption>📸 Captura real de la pantalla del jugador · contenido de ejemplo · 🔍 toca la imagen para ampliarla</figcaption></figure>`;
   }
   function stepHTML(st){
-    if (st.index) return `<div class="tidx"><div class="tidxh"><div class="tic">📖</div><div><div class="ttl">Índice</div><div class="ttx">Toca una categoría para ir directo. Las cartas que se juegan igual están agrupadas.</div></div></div><div class="tgrid">${SECS.map((s, i) => `<button type="button" class="tcat" data-sec="${i}"><span class="tci">${s.ic}</span><span class="tct">${s.t}</span><span class="tcd">${s.d}</span><span class="tcn">${s.steps.length} paso${s.steps.length > 1 ? 's' : ''}</span></button>`).join('')}</div></div>`;
-    const sec = SECS[st.si];
-    let side = `<div class="tsec">${sec.ic} ${sec.t} · paso ${st.k + 1} de ${sec.steps.length}</div><h2 class="ttl">${st.t}</h2>`;
+    if (st.index) return `<div class="tidx"><div class="tidxh"><div class="tic">📖</div><div><div class="ttl">Índice</div><div class="ttx">Toca una categoría para ir directo.</div></div></div><div class="tgrid">${SECS.map((s, i) => `<button type="button" class="tcat" data-sec="${i}"><span class="tci">${s.ic}</span><span class="tct">${s.t}</span><span class="tcd">${s.d}</span><span class="tcn">${s.steps.length} paso${s.steps.length > 1 ? 's' : ''}</span></button>`).join('')}</div></div>`;
+    const sec = SECS[st.si] || { ic: '🎄', t: 'Cierre', steps: [st] };
+    let side = `<div class="tsec">${sec.ic} ${sec.t}${sec.steps.length > 1 ? ' · paso ' + (st.k + 1) + ' de ' + sec.steps.length : ''}</div><h2 class="ttl">${st.t}</h2>`;
     if (st.group) side += `<div class="tgrp">🧩 ${st.group}</div>`;
     if (st.tx) side += `<div class="ttx">${st.tx}</div>`;
     if (st.mk && st.mk.length) side += `<ol class="tlegend">${st.mk.map((x, n) => `<li><span class="tbn">${n + 1}</span>${x[1]}</li>`).join('')}</ol>`;
@@ -306,20 +245,20 @@ const TUT = (function(){
     return `<div class="tstep${st.img ? '' : ' noimg-step'}">${figHTML(st)}<div class="tside">${side}</div></div>`;
   }
   function mount(root, opts){
-    opts = opts || {}; let i = 0; const seen = new Set();
+    opts = opts || {}; let i = 1; const seen = new Set(); const N = FLAT.length - 1; /* se abre directo en la 1.ª diapositiva (¿Quién gana?); el índice (☰) está en FLAT[0] */
     root.tabIndex = -1;
     root.innerHTML = `<div class="tbox" role="dialog" aria-label="Cómo jugar"><div class="thead"><div class="tlogo">🎄 Cómo jugar</div><div class="thb"><button type="button" class="tidxb" data-t="index">☰ Índice</button><button type="button" class="tclose" data-t="close" aria-label="Cerrar">✕</button></div></div><div class="tprog"><div class="tpf"></div></div><div class="tmeta"></div><div class="tslide"></div><div class="tfoot"><button type="button" class="tnav" data-t="prev">◀ Atrás</button><div class="tdotsw"></div><button type="button" class="tnav main" data-t="next">Siguiente ▶</button></div></div>`;
     const $ = (s) => root.querySelector(s);
     function draw(){
       const st = FLAT[i]; seen.add(st.si); const oz = root.querySelector('.tzoom'); if (oz) oz.remove();
-      $('.tpf').style.width = (i / (FLAT.length - 1) * 100) + '%';
-      $('.tmeta').innerHTML = st.index ? `Paso 1 de ${FLAT.length} · Índice` : `Paso ${i + 1} de ${FLAT.length} · <b>${SECS[st.si].ic} ${SECS[st.si].t}</b>`;
+      $('.tpf').style.width = (i / N * 100) + '%';
+      $('.tmeta').innerHTML = st.index ? `Índice · ${SECS.length} secciones` : `Paso ${i} de ${N} · <b>${st.si < 0 ? '🎄 Cierre' : SECS[st.si].ic + ' ' + SECS[st.si].t}</b>`;
       $('.tslide').innerHTML = `<div class="tin">${stepHTML(st)}</div>`; $('.tslide').scrollTop = 0;
-      const dots = st.index ? SECS.map((s, k) => `<button type="button" class="tdot tsd" data-go="${FLAT.findIndex(f => f.si === k)}" title="${s.t}">${s.ic}</button>`).join('') : SECS[st.si].steps.map((s, k) => { const g = FLAT.findIndex(f => f.si === st.si && f.k === k); return `<button type="button" class="tdot${g === i ? ' on' : g < i ? ' done' : ''}" data-go="${g}" title="${s.t}"></button>`; }).join('');
+      const dots = st.si < 0 ? '' : st.index ? SECS.map((s, k) => `<button type="button" class="tdot tsd" data-go="${FLAT.findIndex(f => f.si === k)}" title="${s.t}">${s.ic}</button>`).join('') : SECS[st.si].steps.map((s, k) => { const g = FLAT.findIndex(f => f.si === st.si && f.k === k); return `<button type="button" class="tdot${g === i ? ' on' : g < i ? ' done' : ''}" data-go="${g}" title="${s.t}"></button>`; }).join('');
       $('.tdotsw').innerHTML = dots;
       $('[data-t=prev]').disabled = i === 0;
       const nx = $('[data-t=next]'), last = i === FLAT.length - 1, endSec = !st.index && FLAT[i + 1] && FLAT[i + 1].si !== st.si;
-      nx.textContent = last ? '✅ Terminar' : st.index ? 'Empezar ▶' : endSec ? 'Siguiente sección ▶' : 'Siguiente ▶';
+      nx.textContent = last ? '✅ Terminar' : st.index ? 'Empezar ▶' : endSec && FLAT[i + 1].si >= 0 ? 'Siguiente sección ▶' : 'Siguiente ▶';
       $('[data-t=index]').classList.toggle('on', !!st.index);
     }
     const go = (n) => { i = Math.max(0, Math.min(FLAT.length - 1, n)); draw(); };

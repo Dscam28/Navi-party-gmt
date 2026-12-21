@@ -512,6 +512,79 @@ body.online.hassecret #myBar{top:auto;bottom:156px}
 .d2msg.res{font-size:23px;color:#4c1d95}
 .d2row.mini{gap:10px;margin:4px 0 6px}.d2row.mini .d2f{width:46px;height:46px;padding:6px;border-radius:11px;border-width:1px}
 @media (max-width:700px){.d2f{width:72px;height:72px;padding:9px}.d2row{gap:18px}.d2msg{font-size:18px}}
+
+/* ===== v19 · Registro autónomo de jugadores ===== */
+#splash{overflow-y:auto;padding:18px 14px;box-sizing:border-box}
+#splash.regmode{align-items:flex-start}
+#splash.regmode .sIn{width:100%;max-width:680px;margin:auto}
+#splash.regmode .sTrow{font-size:clamp(28px,4.2vw,44px)}
+#splash.regmode .sS{font-size:clamp(13px,1.8vw,17px);margin-top:2px}
+#splash.regmode .sCols{margin-top:10px}
+#splash.regmode .sCol{width:100%;max-width:660px;padding:14px 18px;box-sizing:border-box}
+#splash.regmode .sCol.alt,#splash.regmode .sCol>.sQ,#splash.regmode .sCol>.sD,#splash.regmode .sCol>.join,#splash.regmode .sH{display:none}
+.regcard{text-align:left;color:#fff}
+.regtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.regt{font-family:var(--fun);font-weight:700;font-weight:700;font-size:28px;color:#ffd54a;line-height:1.1}
+.regs{font-size:15px;font-weight:800;color:#bfd2ff;margin-top:2px}
+.regchg{font:800 14px var(--txt);border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e2e8f0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.regchg:hover{background:rgba(255,255,255,.18)}
+.regprev{display:flex;align-items:center;gap:16px;background:rgba(15,23,42,.55);border:2px solid rgba(255,213,74,.38);border-radius:20px;padding:10px 16px;margin-bottom:10px}
+.rp-orn{position:relative;flex:none;width:72px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.rp-ring{width:16px;height:12px;border:3px solid #facc15;border-bottom:0;border-radius:999px 999px 0 0;margin-bottom:-2px}
+.rp-cap{width:26px;height:12px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b45309,#fde047 50%,#b45309);box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:2;margin-bottom:-4px}
+.rp-ball{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,.55);transition:background .18s ease}
+.rp-em{font-family:var(--emoji);font-size:34px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.rp-info{min-width:0;flex:1}
+.rp-lbl{font-size:12px;font-weight:900;letter-spacing:1.2px;color:#93c5fd;text-transform:uppercase}
+.rp-nm{font-family:var(--fun);font-weight:700;font-weight:700;font-size:30px;color:#fff;line-height:1.15;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-nm.empty{color:rgba(255,255,255,.45)}
+.rp-meta{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:15px;font-weight:800;color:#cbd5e1}
+.rp-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;flex:none}
+.regfld{margin-bottom:9px}
+.regfld label{display:block;font-size:15px;font-weight:900;color:#e0e7ff;margin-bottom:7px}
+.regfld label small{font-weight:700;color:#93c5fd;margin-left:4px}
+#regName{width:100%;box-sizing:border-box;font:800 20px var(--txt);padding:8px 14px;border-radius:14px;border:3px solid #ffd54a;background:#fffdf3;color:#1e1b4b;outline:none;user-select:text}
+#regName:focus{box-shadow:0 0 0 4px rgba(255,213,74,.35)}
+.rcols{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.rcol{height:38px;border-radius:12px;border:3px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#fff9 0%,var(--c) 45%,var(--c) 100%);cursor:pointer;color:#fff;font:900 18px var(--txt);text-shadow:0 2px 4px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;transition:transform .12s,box-shadow .12s}
+.rcol:hover:not(:disabled){transform:scale(1.06)}
+.rcol.on{border-color:#fff;box-shadow:0 0 0 4px #ffd54a,0 6px 14px rgba(0,0,0,.45);transform:scale(1.06)}
+.rcol.taken{opacity:.32;filter:grayscale(.55);cursor:not-allowed;border-style:dashed}
+.remos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.remo{position:relative;height:48px;border-radius:13px;border:3px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s}
+.remo span{font-family:var(--emoji);font-size:30px;line-height:1}
+.remo:hover:not(:disabled){transform:scale(1.06);background:rgba(255,255,255,.2)}
+.remo.on{border-color:#ffd54a;background:rgba(255,213,74,.25);box-shadow:0 0 0 3px #ffd54a,0 6px 14px rgba(0,0,0,.35);transform:scale(1.05)}
+.remo.taken{opacity:.34;filter:grayscale(.75);cursor:not-allowed;border-style:dashed}
+.remo .rtk{position:absolute;bottom:2px;font-style:normal;font:900 10px var(--txt);background:rgba(15,23,42,.88);color:#fecaca;padding:1px 5px;border-radius:999px;line-height:1.1}
+.regerr{min-height:22px;margin:4px 0 8px;font-size:15px;font-weight:800;color:#fecaca;text-align:center}
+.regbtn{width:100%;font-family:var(--fun);font-weight:700;font-weight:700;font-size:25px;border:0;border-radius:16px;padding:10px 18px;cursor:pointer;background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;box-shadow:0 5px 0 #14532d;transition:transform .1s}
+.regbtn:hover:not(:disabled){filter:brightness(1.05)}
+.regbtn:active:not(:disabled){transform:translateY(2px);box-shadow:0 4px 0 #14532d}
+.regbtn:disabled{opacity:.55;cursor:not-allowed}
+.regfoot{margin-top:12px;text-align:center;font-size:14px;color:#9fb0e0}
+.reglnk{background:none;border:0;color:#bfdbfe;font:800 14px var(--txt);cursor:pointer;text-decoration:underline;padding:4px 6px}
+.reglnk:hover{color:#fff}
+@media (max-width:700px){
+  #splash .sCols{flex-direction:column;align-items:center;gap:14px;margin-top:16px}
+  #splash .sCol,#splash .sCol.alt{width:100%;max-width:100%;box-sizing:border-box;padding:16px 14px}
+  #splash .join{flex-direction:column}
+  #splash .join input{width:100%;box-sizing:border-box;font-size:26px}
+  #splash.regmode .sCol{padding:14px 12px}
+  .regt{font-size:22px}
+  .regprev{gap:12px;padding:10px 12px}
+  .rp-orn{width:68px;height:78px}
+  .rp-ball{width:62px;height:62px}
+  .rp-em{font-size:32px}
+  .rp-nm{font-size:23px}
+  #regName{font-size:19px;padding:9px 12px}
+  .rcols{grid-template-columns:repeat(6,1fr);gap:7px}
+  .rcol{height:38px;border-radius:11px;font-size:16px}
+  .remos{grid-template-columns:repeat(4,1fr);gap:7px}
+  .remo{height:50px}
+  .remo span{font-size:26px}
+  .regbtn{font-size:23px;padding:11px 16px}
+}
 /* ===== Tutorial «Cómo jugar» v16 (guía visual) ===== */
 .tutroot{font-family:var(--txt);color:#1e1b4b;display:flex;align-items:center;justify-content:center}
 .tutroot *{box-sizing:border-box}
@@ -789,6 +862,8 @@ const NAVI_PEER_OPTS = () => ({ debug: 1, config: { iceServers: NAVI_STUN.concat
 const KEY = 'gmt-navi-party-2p-game-v1', VKEY = 'gmt-navi-party-2p-view-v1', FXKEY = 'gmt-navi-party-2p-fx', PINGKEY = 'gmt-navi-party-2p-ping', CHAN = 'gmt-navi-party-2p';
 const IS_HOST = document.body.classList.contains('host');
 const PCOL = ['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4','#e11d48','#a16207'];
+const PCOL_NAMES = ['Rojo','Ámbar','Verde','Azul','Morado','Rosa','Turquesa','Naranja','Lima','Cian','Carmesí','Dorado'];
+const EMOJI_NAMES = {'🦌':'Reno','🧝':'Elfo','⛄':'Muñeco de nieve','🐧':'Pingüino','🎅':'Santa','🤶':'Mamá Noel','🐻‍❄️':'Oso polar','👼':'Ángel','🎄':'Árbol','🔔':'Campana','🧸':'Osito','🦙':'Llama'};
 const ZCOL = ['#fbbf24','#f43f5e','#22c55e','#3b82f6','#a855f7'];
 const ZDARK = ['#b45309','#9f1239','#15803d','#1d4ed8','#7e22ce'];
 const KIND = {
@@ -811,8 +886,16 @@ function newPlayer(i, used){
   let col = 0; while (used.some(p => p.color === col) && col < PCOL.length - 1) col++;
   return { uid: 0, name: 'Elfo ' + (i + 1), emoji: em, color: col, pos: 1, cookies: 5, skip: false, items: [], boost: 0, dbl: false };
 }
+function isPlaceholderPlayer(p){
+  if (!p) return false;
+  if (p.selfReg || p.hostEdited) return false;
+  if (typeof S !== 'undefined' && S && (S.round > 1 || (S.finishers && S.finishers.length))) return false;
+  if (typeof V !== 'undefined' && V && V.rolled) return false;
+  if (p.pos !== 1 || p.cookies !== 5 || (p.items && p.items.length)) return false;
+  return p.placeholder === true || /^Elfo \d+$/.test(p.name);
+}
 function defState(){
-  const players = []; for (let i = 0; i < 6; i++) { const p = newPlayer(i, players); p.uid = i + 1; players.push(p); }
+  const players = []; for (let i = 0; i < 6; i++) { const p = newPlayer(i, players); p.uid = i + 1; p.placeholder = true; players.push(p); }
   return { count: 6, nextUid: 7, rounds: 0, turn: 0, round: 1, used: {}, hit: {}, mute: false, finishers: [], audio: { music: true, sfx: true, mv: .45, sv: .8, rev: 1 }, players };
 }
 function normPlayers(){
@@ -2087,20 +2170,28 @@ const Board3D = (() => {
 })();
 
 /* ================= SALA EN LÍNEA (jugador) ================= */
-var NETP = window.NETP = { peer: null, conn: null, code: null, me: null, online: false, joined: false, secret: null, lastData: 0, retry: null, status: '', myVote: null, voteCard: null, pending: false };
+function getClientId(){
+  try {
+    let id = sessionStorage.getItem('gmt-navi-party-cid');
+    if (!id) { id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ('c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)); sessionStorage.setItem('gmt-navi-party-cid', id); }
+    return id;
+  } catch (e) { return 'c-' + Math.random().toString(36).slice(2, 10); }
+}
+var NETP = window.NETP = { peer: null, conn: null, code: null, me: null, meUid: null, online: false, joined: false, kicked: false, secret: null, lastData: 0, retry: null, status: '', myVote: null, voteCard: null, pending: false, clientId: getClientId(), reg: { name: '', color: null, emoji: null, sending: false, err: '', init: false, showExisting: false } };
 const NSAVE = 'gmt-navi-party-net-me', PEER_PREFIX_P = 'gmt-navi-party-v1-';
 const normCode = (c) => { const d = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const n = d.replace(/^NAVI/, ''); return n ? 'NAVI-' + n : ''; };
 function jMsg(t, bad){ const m = $('jMsg'); if (m) { m.textContent = t; m.className = bad ? 'bad' : ''; } }
 function netChip(){
   const el = $('netChip'); if (!NETP.online) { el.classList.remove('on'); return; }
   const p = NETP.me != null ? S.players[NETP.me] : null;
-  el.innerHTML = `${NETP.status === 'on' ? '🟢' : '🟡'} ${NETP.code}${p ? ' · Eres ' + p.emoji + ' ' + esc(p.name) : ' · 👀 Mirando'}${NETP.status === 'on' ? '' : ' · reconectando…'}`;
-  el.classList.add('on'); el.classList.toggle('warn', NETP.status !== 'on');
+  const who = NETP.kicked ? ' · 🚫 Eliminado de la sala' : p ? ' · Eres ' + p.emoji + ' ' + esc(p.name) : ' · 👀 Mirando';
+  el.innerHTML = `${NETP.status === 'on' ? '🟢' : '🟡'} ${NETP.code}${who}${NETP.status === 'on' ? '' : ' · reconectando…'}`;
+  el.classList.add('on'); el.classList.toggle('warn', NETP.status !== 'on' || NETP.kicked);
 }
 function netJoin(code){
   code = normCode(code); if (!code || code.length < 6) { jMsg('Escribe el código, por ejemplo NAVI-4821', true); return; }
   if (!window.Peer) { jMsg('No se pudo cargar la conexión. Revisa tu internet y recarga.', true); return; }
-  NETP.code = code; NETP.online = true; document.body.classList.add('online');
+  NETP.code = code; NETP.online = true; NETP.kicked = false; document.body.classList.add('online');
   jMsg('Conectando con la sala ' + code + '…'); netSlowWatch(); netPeer();
 }
 /* si tarda más de 15 s en conectar: ayuda para redes que bloquean la conexión directa (sin mostrar nada del juego) */
@@ -2136,14 +2227,70 @@ function netRetry(ms){ clearTimeout(NETP.retry); NETP.retry = setTimeout(netPeer
 function netConnect(){
   if (NETP.conn) { try { NETP.conn.close(); } catch (e) {} }
   const conn = NETP.peer.connect(PEER_PREFIX_P + NETP.code.replace(/[^A-Z0-9]/g, ''), { reliable: true, serialization: 'json' }); NETP.conn = conn;
-  conn.on('open', () => { if (NETP.conn !== conn) return; clearTimeout(NETP.slowT); clearTimeout(NETP.stuckT); NETP.notFound = false; NETP.status = 'on'; NETP.lastData = Date.now(); conn.send({ type: 'hello', player: NETP.me, uid: NETP.meUid }); netChip(); if (!NETP.joined) jMsg('¡Conectado! ¿Quién eres?'); });
+  conn.on('open', () => {
+    if (NETP.conn !== conn) return;
+    clearTimeout(NETP.slowT); clearTimeout(NETP.stuckT); NETP.notFound = false; NETP.status = 'on'; NETP.lastData = Date.now();
+    conn.send({ type: 'hello', player: NETP.me, uid: NETP.meUid });
+    netChip();
+    if (!NETP.joined) jMsg('');
+  });
   conn.on('data', (d) => { if (NETP.conn !== conn) return; NETP.lastData = Date.now(); netOnData(d); });
   conn.on('close', () => { if (NETP.conn !== conn) return; NETP.status = 'reconnecting'; netChip(); netRetry(2000); });
   conn.on('error', () => { if (NETP.conn !== conn) return; NETP.status = 'reconnecting'; netChip(); netRetry(2500); });
 }
+function clearSavedMe(){
+  try { localStorage.removeItem(NSAVE); sessionStorage.removeItem(NSAVE); } catch (e) {}
+}
+function handleKicked(msg){
+  NETP.me = null; NETP.meUid = null; NETP.kicked = true; NETP.auto = false; NETP.secret = null;
+  clearSavedMe();
+  const txt = msg || 'El anfitrión te eliminó de la sala. Tu participación quedó invalidada.';
+  toast('🚫 ' + txt);
+  if (!NETP.joined) { jMsg('🚫 ' + txt, true); renderReg(); }
+  else { renderView(); netChip(); }
+}
 function netOnData(d){
   if (!d || typeof d !== 'object') return;
-  if (d.type === 'state') { V.seq = 0; applyState(d.S, d.V, d.now); syncMe(); if (!NETP.joined) { if (NETP.auto) { NETP.auto = false; { const k = NETP.autoUid != null ? S.players.findIndex(p => p.uid === NETP.autoUid) : NETP.autoMe; return pickMe(k == null ? -1 : k); } } showWho(); } netChip(); }
+  if (d.type === 'kicked') { handleKicked(d.msg); return; }
+  if (d.type === 'registered') {
+    NETP.reg.sending = false; NETP.reg.err = ''; NETP.kicked = false;
+    NETP.me = d.player; NETP.meUid = d.uid; NETP.joined = true;
+    saveMe();
+    const sp = $('splash'); if (sp) sp.remove();
+    renderView(); netChip();
+    toast(`🎉 ¡Bienvenido, ${d.name}! Ya estás en la partida 🎄`);
+    return;
+  }
+  if (d.type === 'reg_err') {
+    NETP.reg.sending = false; NETP.reg.err = d.msg || 'No se pudo completar el registro.';
+    if (d.code === 'COLOR_TAKEN') NETP.reg.color = null;
+    if (d.code === 'EMOJI_TAKEN') NETP.reg.emoji = null;
+    renderReg(d.avail);
+    return;
+  }
+  if (d.type === 'state') {
+    V.seq = 0; applyState(d.S, d.V, d.now); syncMe();
+    if (!NETP.joined) {
+      if (NETP.auto) {
+        NETP.auto = false;
+        if (NETP.autoUid != null) {
+          const k = S.players.findIndex(p => p.uid === NETP.autoUid);
+          if (k >= 0) return pickMe(k);
+          clearSavedMe();
+        } else if (NETP.autoMe === -1) {
+          return pickMe(-1);
+        }
+      } else if (!NETP.kicked) {
+        const saved = netSaved();
+        if (saved && saved.code === NETP.code && saved.uid != null) {
+          const k = S.players.findIndex(p => p.uid === saved.uid);
+          if (k >= 0) return pickMe(k);
+        }
+      }
+      renderReg();
+    }
+    netChip();
+  }
   else if (d.type === 'fx') doFx(d.fx);
   else if (d.type === 'secret') { NETP.secret = d.s; renderMine(); }
   else if (d.type === 'wzmine') { const was = JSON.stringify(NETP.wz || null); NETP.wz = d.s; if (JSON.stringify(d.s || null) !== was) renderPublicCard(); }
@@ -2155,18 +2302,155 @@ function netOnData(d){
 function syncMe(){
   if (NETP.meUid == null || !NETP.joined) return;
   const k = S.players.findIndex(p => p.uid === NETP.meUid);
-  if (k < 0) { NETP.me = null; NETP.meUid = null; toast('👀 El anfitrión te quitó de la lista de jugadores: ahora estás mirando'); saveMe(); renderView(); netChip(); return; }
+  if (k < 0) { handleKicked('El anfitrión te eliminó de la sala. Tu participación quedó invalidada.'); return; }
   if (k !== NETP.me) { NETP.me = k; saveMe(); renderView(); netChip(); }
 }
 function saveMe(){ const o = { code: NETP.code, me: NETP.me, uid: NETP.meUid }; try { localStorage.setItem(NSAVE, JSON.stringify(o)); sessionStorage.setItem(NSAVE, JSON.stringify(o)); } catch (e) {} }
-function showWho(){
+function regGetUsed(avail){
+  if (avail && Array.isArray(avail.usedColors) && Array.isArray(avail.usedEmojis)) {
+    return { usedColors: new Set(avail.usedColors), usedEmojis: new Set(avail.usedEmojis), count: avail.count, full: !!avail.full };
+  }
+  const real = active().filter(p => !isPlaceholderPlayer(p));
+  return { usedColors: new Set(real.map(p => p.color)), usedEmojis: new Set(real.map(p => p.emoji)), count: real.length, full: real.length >= MAX_P };
+}
+function updateRegPreview(){
+  const pv = $('regPreview'); if (!pv) return;
+  const r = NETP.reg;
+  const col = r.color != null && PCOL[r.color] ? PCOL[r.color] : '#64748b';
+  const colName = r.color != null && PCOL_NAMES[r.color] ? PCOL_NAMES[r.color] : 'Sin color';
+  const em = r.emoji || '❓';
+  const nm = r.name.trim() || 'Tu nombre';
+  pv.innerHTML = `
+    <div class="rp-orn">
+      <div class="rp-ring"></div>
+      <div class="rp-cap"></div>
+      <div class="rp-ball" style="background:radial-gradient(circle at 32% 28%, #ffffffaa 0%, ${col} 42%, ${col} 80%, #00000055 100%);box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 -8px 16px rgba(0,0,0,.35)">
+        <span class="rp-em">${em}</span>
+      </div>
+    </div>
+    <div class="rp-info">
+      <div class="rp-lbl">VISTA PREVIA DE TU FICHA</div>
+      <div class="rp-nm ${r.name.trim() ? '' : 'empty'}">${esc(nm)}</div>
+      <div class="rp-meta"><span class="rp-dot" style="background:${col}"></span>${esc(colName)} · ${esc(EMOJI_NAMES[em] || 'Elige personaje')}</div>
+    </div>`;
+}
+function renderReg(avail){
   const w = $('jWho'); if (!w) return;
-  const saved = netSaved();
-  w.innerHTML = `<div class="sD">¿Quién eres? <small style="font-size:.6em;opacity:.8">· ${S.count} jugadores</small></div><div class="who">${active().map((p, i) => `<button class="wb ${saved && saved.me === i ? 'last' : ''}" data-me="${i}">${avHTML(p, 52, 30)}<span>${esc(p.name)}</span></button>`).join('')}<button class="wb" data-me="-1"><span style="font-size:34px">👀</span><span>Solo mirar</span></button></div>`;
+  const sp = $('splash'); if (sp) sp.classList.add('regmode');
+  const { usedColors, usedEmojis, count, full } = regGetUsed(avail);
+  const allEmojisUsed = usedEmojis.size >= EMOJIS.length;
+  const r = NETP.reg;
+  if (!r.init) {
+    const fc = PCOL.findIndex((_, k) => !usedColors.has(k));
+    const fe = EMOJIS.find(e => !usedEmojis.has(e)) || EMOJIS[0];
+    r.color = fc >= 0 ? fc : null;
+    r.emoji = fe || null;
+    r.init = true;
+  } else {
+    if (r.color != null && usedColors.has(r.color)) {
+      r.color = null;
+      if (!r.err) r.err = 'Otro jugador acaba de elegir ese color. Elige otro disponible.';
+    }
+    if (!allEmojisUsed && r.emoji != null && usedEmojis.has(r.emoji)) {
+      r.emoji = null;
+      if (!r.err) r.err = 'Otro jugador acaba de elegir ese personaje. Elige otro disponible.';
+    }
+  }
+  if (!$('regForm')) {
+    w.innerHTML = `
+      <div class="regcard" id="regForm">
+        <div class="regtop">
+          <div><div class="regt">✨ Personaliza tu ficha</div><div class="regs" id="regSub"></div></div>
+          <button type="button" class="regchg" id="regChange">Cambiar sala</button>
+        </div>
+        <div class="regprev" id="regPreview"></div>
+        <div class="regfld">
+          <label for="regName">Tu nombre</label>
+          <input id="regName" type="text" maxlength="16" placeholder="Ej. Ana, Carlos, Sofía…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="regfld">
+          <label>Color de tu ficha <small id="regColHint"></small></label>
+          <div class="rcols" id="regColors"></div>
+        </div>
+        <div class="regfld">
+          <label>Personaje de tu ficha <small id="regEmoHint"></small></label>
+          <div class="remos" id="regEmojis"></div>
+        </div>
+        <div class="regerr" id="regErr" role="alert"></div>
+        <button type="button" class="regbtn" id="regSubmit">Unirme a la partida</button>
+        <div class="regfoot">
+          <button type="button" class="reglnk" data-me="-1">👀 Solo mirar</button>
+          <span id="regExistingWrap"></span>
+        </div>
+        <div id="regExistingList" class="who" style="display:none;margin-top:10px"></div>
+      </div>`;
+    const ni = $('regName');
+    ni.value = r.name;
+    ni.addEventListener('input', () => { r.name = ni.value; if (r.err) { r.err = ''; const er = $('regErr'); if (er) er.textContent = ''; } updateRegPreview(); });
+    ni.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); submitReg(); } });
+    $('regChange').onclick = () => {
+      if (NETP.conn) { try { NETP.conn.close(); } catch (e) {} }
+      NETP.online = false; NETP.code = null; NETP.reg.init = false; NETP.reg.err = '';
+      if (sp) sp.classList.remove('regmode');
+      w.innerHTML = ''; jMsg('');
+    };
+    $('regSubmit').onclick = submitReg;
+  }
+  const sub = $('regSub'); if (sub) sub.textContent = `Sala ${NETP.code} · ${count}/${MAX_P} jugadores`;
+  const ch = $('regColHint'); if (ch) ch.textContent = `(${PCOL.length - usedColors.size} disponibles)`;
+  const eh = $('regEmoHint'); if (eh) eh.textContent = allEmojisUsed ? '(todas las opciones libres)' : `(${EMOJIS.length - usedEmojis.size} disponibles)`;
+  const colsEl = $('regColors');
+  if (colsEl) {
+    colsEl.innerHTML = PCOL.map((c, k) => {
+      const taken = usedColors.has(k);
+      const on = !taken && r.color === k;
+      return `<button type="button" class="rcol ${on ? 'on' : ''} ${taken ? 'taken' : ''}" data-rc="${k}" style="--c:${c}" ${taken ? 'disabled aria-disabled="true"' : ''} title="${PCOL_NAMES[k] || ('Color ' + (k + 1))}${taken ? ' (ocupado)' : ''}" aria-label="${PCOL_NAMES[k] || ('Color ' + (k + 1))}${taken ? ', ocupado' : ''}">${taken ? '✕' : on ? '✓' : ''}</button>`;
+    }).join('');
+  }
+  const emosEl = $('regEmojis');
+  if (emosEl) {
+    emosEl.innerHTML = EMOJIS.map(e => {
+      const taken = !allEmojisUsed && usedEmojis.has(e);
+      const on = !taken && r.emoji === e;
+      return `<button type="button" class="remo ${on ? 'on' : ''} ${taken ? 'taken' : ''}" data-re="${e}" ${taken ? 'disabled aria-disabled="true"' : ''} title="${EMOJI_NAMES[e] || e}${taken ? ' (ocupado)' : ''}" aria-label="${EMOJI_NAMES[e] || e}${taken ? ', ocupado' : ''}"><span>${e}</span>${taken ? '<i class="rtk">Ocupado</i>' : ''}</button>`;
+    }).join('');
+  }
+  const er = $('regErr'); if (er) er.textContent = full ? 'La sala ya alcanzó el máximo de ' + MAX_P + ' jugadores.' : (r.err || '');
+  const sb = $('regSubmit');
+  if (sb) {
+    sb.disabled = r.sending || full;
+    sb.textContent = full ? 'Sala llena (12/12)' : r.sending ? 'Uniéndome…' : 'Unirme a la partida';
+  }
+  const precreated = active().map((p, i) => ({ p, i })).filter(({ p }) => !isPlaceholderPlayer(p) && p.hostEdited && !p.selfReg);
+  const ew = $('regExistingWrap'), el = $('regExistingList');
+  if (ew && el) {
+    if (precreated.length) {
+      ew.innerHTML = ` · <button type="button" class="reglnk" id="regToggleEx">${r.showExisting ? 'Ocultar lista del anfitrión' : '¿Ya estás en la lista del anfitrión?'}</button>`;
+      $('regToggleEx').onclick = () => { r.showExisting = !r.showExisting; renderReg(); };
+      el.style.display = r.showExisting ? 'flex' : 'none';
+      el.innerHTML = precreated.map(({ p, i }) => `<button class="wb" data-me="${i}">${avHTML(p, 48, 28)}<span>${esc(p.name)}</span></button>`).join('');
+    } else {
+      ew.innerHTML = ''; el.style.display = 'none';
+    }
+  }
+  updateRegPreview();
+}
+function submitReg(){
+  const r = NETP.reg;
+  if (r.sending) return;
+  const ni = $('regName'); if (ni) r.name = ni.value;
+  const clean = r.name.trim();
+  if (!clean) { r.err = 'Escribe tu nombre para unirte a la partida.'; renderReg(); if (ni) ni.focus(); return; }
+  if (r.color == null) { r.err = 'Elige un color disponible para tu ficha.'; renderReg(); return; }
+  if (!r.emoji) { r.err = 'Elige un personaje disponible para tu ficha.'; renderReg(); return; }
+  if (!NETP.conn || !NETP.conn.open) { r.err = 'Sin conexión con la sala. Espera un momento…'; renderReg(); return; }
+  ac();
+  r.sending = true; r.err = ''; renderReg();
+  NETP.conn.send({ type: 'register', name: clean, color: r.color, emoji: r.emoji, clientId: NETP.clientId });
 }
 function netSaved(){ try { return JSON.parse(localStorage.getItem(NSAVE) || 'null'); } catch (e) { return null; } }
 function pickMe(i){
-  ac(); NETP.me = i >= 0 && i < S.count ? i : null; NETP.meUid = NETP.me != null ? S.players[NETP.me].uid : null; NETP.joined = true;
+  ac(); NETP.me = i >= 0 && i < S.count ? i : null; NETP.meUid = NETP.me != null ? S.players[NETP.me].uid : null; NETP.joined = true; NETP.kicked = false;
   saveMe();
   if (NETP.conn && NETP.conn.open) NETP.conn.send({ type: 'hello', player: NETP.me, uid: NETP.meUid });
   const sp = $('splash'); if (sp) sp.remove(); renderView(); netChip();
@@ -2185,7 +2469,15 @@ function renderMine(){
   if (sec) { sb.innerHTML = `<div class="sl">🤫 SOLO TÚ VES ESTO</div><div class="swd">${sec.kind === 'mimica' ? '🎭 Actúa: ' : sec.kind === 'tararea' ? '🎶 Tu villancico (tararéalo sin letra): ' : '🧠 Tu palabra:'}<b class="${sec.word.length > 20 ? 'long' : ''}">${esc(sec.word)}</b></div>${sec.cat ? `<div class="sf">Categoría: ${esc(sec.cat)}</div>` : ''}${sec.forbidden ? `<div class="sf">🚫 No digas: ${esc(sec.forbidden)}</div>` : ''}`; sb.classList.add('on'); }
   else sb.classList.remove('on');
   document.body.classList.toggle('hassecret', !!sec);
-  if (me == null) { bar.classList.remove('on'); document.body.classList.remove('hasbar'); return; }
+  if (me == null) {
+    if (NETP.kicked) {
+      bar.innerHTML = '<div class="mq" style="color:#fecaca">🚫 El anfitrión te eliminó de la sala. Tu participación quedó invalidada.</div>';
+      bar.classList.add('on'); document.body.classList.add('hasbar');
+    } else {
+      bar.classList.remove('on'); document.body.classList.remove('hasbar');
+    }
+    return;
+  }
   const p = S.players[me], v = V.vote, actor = c ? c.player : sh ? sh.player : S.turn;
   const left = (end) => Math.max(0, Math.ceil((end + SKEW - Date.now()) / 1000));
   const tl = (S.players[actor] && actor !== me && !(c && c.vs && c.vs.includes(me) && !c.result)) ? `<div class="mturn">👀 Turno de <b>${esc(S.players[actor].name)}</b> · tú observas</div>` : '';
@@ -2235,7 +2527,13 @@ function initNetPlayer(){
   if (q) inp.value = normCode(q); else if (saved && saved.code) inp.value = saved.code;
   $('jGo').onclick = () => { ac(); netJoin(inp.value); };
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { ac(); netJoin(inp.value); } });
-  $('jWho').addEventListener('click', (e) => { const b = e.target.closest('[data-me]'); if (b) pickMe(+b.dataset.me); });
+  $('jWho').addEventListener('click', (e) => {
+    const rc = e.target.closest('[data-rc]');
+    if (rc && !rc.disabled) { NETP.reg.color = +rc.dataset.rc; NETP.reg.err = ''; renderReg(); return; }
+    const re = e.target.closest('[data-re]');
+    if (re && !re.disabled) { NETP.reg.emoji = re.dataset.re; NETP.reg.err = ''; renderReg(); return; }
+    const b = e.target.closest('[data-me]'); if (b) pickMe(+b.dataset.me);
+  });
   $('myBar').addEventListener('click', (e) => {
     const v = e.target.closest('[data-vote2]'); if (v && V.vote) { const o = +v.dataset.vote2; NETP.myVote2 = { id: V.vote.id, o }; act('vote', { id: V.vote.id, o }); renderMine(); return; }
     const sc = e.target.closest('[data-secret]'); if (sc && V.card) { const k = +sc.dataset.secret; NETP.mySecret = { id: V.card.id, k }; act('secret', { k }); renderMine(); return; }

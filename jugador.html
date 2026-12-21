@@ -879,34 +879,26 @@ function zoneOf(n){ if (n <= 1 || n >= 30) return -1; return Math.min(4, Math.fl
 
 /* ---------- estado ---------- */
 const MIN_P = 2, MAX_P = 12; // límites técnicos: 12 emojis/colores distintos y caben 12 filas en el marcador
-const autoRounds = (n) => Math.min(12, Math.max(8, Math.round(70 / (0.82 * n))) + (n >= 9 ? 1 : 0)); // ~60-90 min; +1 ronda con 9+ jugadores por la regla de número exacto (ver simulación)
+const autoRounds = (n) => Math.min(12, Math.max(8, Math.round(70 / (0.82 * Math.max(2, n || 0)))) + (n >= 9 ? 1 : 0)); // ~60-90 min; +1 ronda con 9+ jugadores por la regla de número exacto (ver simulación)
 const MAXR = () => S.rounds || autoRounds(S.count);
 function newPlayer(i, used){
   const em = EMOJIS.find(e => !used.some(p => p.emoji === e)) || EMOJIS[i % EMOJIS.length];
   let col = 0; while (used.some(p => p.color === col) && col < PCOL.length - 1) col++;
   return { uid: 0, name: 'Elfo ' + (i + 1), emoji: em, color: col, pos: 1, cookies: 5, skip: false, items: [], boost: 0, dbl: false };
 }
-function isPlaceholderPlayer(p){
-  if (!p) return false;
-  if (p.selfReg || p.hostEdited) return false;
-  if (typeof S !== 'undefined' && S && (S.round > 1 || (S.finishers && S.finishers.length))) return false;
-  if (typeof V !== 'undefined' && V && V.rolled) return false;
-  if (p.pos !== 1 || p.cookies !== 5 || (p.items && p.items.length)) return false;
-  return p.placeholder === true || /^Elfo \d+$/.test(p.name);
-}
+function isPlaceholderPlayer(){ return false; }
 function defState(){
-  const players = []; for (let i = 0; i < 6; i++) { const p = newPlayer(i, players); p.uid = i + 1; p.placeholder = true; players.push(p); }
-  return { count: 6, nextUid: 7, rounds: 0, turn: 0, round: 1, used: {}, hit: {}, mute: false, finishers: [], audio: { music: true, sfx: true, mv: .45, sv: .8, rev: 1 }, players };
+  return { count: 0, nextUid: 1, rounds: 0, turn: 0, round: 1, used: {}, hit: {}, mute: false, finishers: [], audio: { music: true, sfx: true, mv: .45, sv: .8, rev: 1 }, players: [] };
 }
 function normPlayers(){
-  if (!Array.isArray(S.players) || !S.players.length) S.players = defState().players;
-  S.count = Math.max(MIN_P, Math.min(MAX_P, S.count || S.players.length)); S.players = S.players.slice(0, S.count);
-  while (S.players.length < S.count) S.players.push(newPlayer(S.players.length, S.players));
+  if (!Array.isArray(S.players)) S.players = [];
+  S.players = S.players.slice(0, MAX_P);
+  S.count = S.players.length;
   S.nextUid = Math.max(S.nextUid || 1, ...S.players.map(p => (p.uid || 0) + 1));
   S.players.forEach(p => { if (!p.uid) p.uid = S.nextUid++; if (!Array.isArray(p.items)) p.items = []; p.items = p.items.filter(k => ITEMS[k]); p.boost = p.boost || 0; p.dbl = !!p.dbl; delete p.reno; delete p.casc; delete p.stars; if (!(p.color < PCOL.length)) p.color = 0; });
   if (!Array.isArray(S.finishers)) S.finishers = []; S.finishers = S.finishers.filter(i => i < S.count); delete S.firstRound;
   if (!S.hit || typeof S.hit !== 'object') S.hit = {};
-  if (S.turn >= S.count) S.turn = 0;
+  if (S.count === 0 || S.turn >= S.count || S.turn < 0) S.turn = 0;
   if (!S.audio || typeof S.audio !== 'object') S.audio = { music: true, sfx: true, mv: .45, sv: .8, rev: 1 };
 }
 /* Tienda de Santa. Los objetos con «target» se compran contra un rival: se elige a quién y se aplican al cerrar la tienda.
@@ -928,7 +920,7 @@ function load(){
   try {
     localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t');
     const raw = localStorage.getItem(KEY);
-    if (raw) { const g = JSON.parse(raw); if (g && Array.isArray(g.players) && g.players.length >= MIN_P) S = Object.assign(defState(), g); normPlayers(); }
+    if (raw) { const g = JSON.parse(raw); if (g && Array.isArray(g.players)) S = Object.assign(defState(), g); normPlayers(); }
     const rv = localStorage.getItem(VKEY); if (rv) { const v = JSON.parse(rv); if (v && typeof v === 'object') V = Object.assign(defView(), v); }
   } catch (e) { canSave = false; }
 }
@@ -1181,7 +1173,7 @@ function buildBoard(){
   $('board').innerHTML = s;
   $('board').querySelectorAll('.tile').forEach(g => g.addEventListener('click', () => {
     if (!document.body.classList.contains('host')) return;
-    const p = cur(); p.pos = +g.dataset.n; commit(); toast(`${p.emoji} ${p.name} → casilla ${p.pos}`);
+    const p = cur(); if (!p) return; p.pos = +g.dataset.n; commit(); toast(`${p.emoji} ${p.name} → casilla ${p.pos}`);
   }));
   // pinos del fondo
   let pp = ''; for (let i = 0; i < 30; i++) { const x = i * 56 + (i % 3) * 10, h = 40 + (i * 37 % 45); pp += `<path d="M${x},90 L${x + 22},${90 - h} L${x + 44},90Z" fill="#0b1a3a" opacity=".9"/>`; }
@@ -1235,8 +1227,13 @@ function renderScore(){
 function renderTop(){
   const p = cur();
   $('roundVal').textContent = Math.min(S.round, MAXR()) + '/' + MAXR() + (S.round >= MAXR() ? ' 🔥' : '');
-  $('turnAv').style.background = `radial-gradient(circle at 35% 30%,#ffffffaa 0%,${PCOL[p.color]} 45%,${PCOL[p.color]} 100%)`;
-  $('turnAv').textContent = p.emoji; $('turnName').textContent = p.name;
+  if (p) {
+    $('turnAv').style.background = `radial-gradient(circle at 35% 30%,#ffffffaa 0%,${PCOL[p.color]} 45%,${PCOL[p.color]} 100%)`;
+    $('turnAv').textContent = p.emoji; $('turnName').textContent = p.name;
+  } else {
+    $('turnAv').style.background = 'rgba(255,255,255,.12)';
+    $('turnAv').textContent = '⏳'; $('turnName').textContent = 'Sin jugadores';
+  }
   if (renderTop._turn !== S.turn) {
     const first = renderTop._turn == null; renderTop._turn = S.turn;
     const pill = $('turnPill');
@@ -1339,7 +1336,7 @@ function drawTimer(){
 
 /* ---------- ganador y confeti ---------- */
 function fillWinner(){
-  const rk = ranking(), w = rk[0].p, fins = rk.filter(o => o.f >= 0);
+  const rk = ranking(); if (!rk.length) return; const w = rk[0].p, fins = rk.filter(o => o.f >= 0);
   $('winName').textContent = `${w.emoji} ${w.name}`;
   const note = $('winNote');
   if (note) note.textContent = fins.length ? `🏁 Primero los finalistas (${fins.length}) · luego, quien tenga más galletas` : '🍪 Nadie llegó al Polo Norte: gana quien tiene más galletas (empate: el más avanzado)';
@@ -2478,7 +2475,8 @@ function renderMine(){
     }
     return;
   }
-  const p = S.players[me], v = V.vote, actor = c ? c.player : sh ? sh.player : S.turn;
+  const p = S.players[me]; if (!p) { bar.classList.remove('on'); document.body.classList.remove('hasbar'); return; }
+  const v = V.vote, actor = c ? c.player : sh ? sh.player : S.turn;
   const left = (end) => Math.max(0, Math.ceil((end + SKEW - Date.now()) / 1000));
   const tl = (S.players[actor] && actor !== me && !(c && c.vs && c.vs.includes(me) && !c.result)) ? `<div class="mturn">👀 Turno de <b>${esc(S.players[actor].name)}</b> · tú observas</div>` : '';
   if (v && !v.closed && c && v.card === c.id && !(v.excl || []).includes(me) && left(v.end) > 0) {
